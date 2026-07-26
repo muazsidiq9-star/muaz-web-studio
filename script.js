@@ -59,66 +59,75 @@ if (themeToggle) {
 }
 
 // =========================
-// EMAILJS CONTACT FORM
+// WEB3FORMS CONTACT FORM
 // =========================
 
 const contactForm = document.querySelector(".contact-form");
+const status = document.getElementById("form-status");
 
-if (contactForm && typeof emailjs !== "undefined") {
+if (contactForm) {
 
-  contactForm.addEventListener("submit", function(e){
+  contactForm.addEventListener("submit", async function (e) {
 
     e.preventDefault();
 
     const button = this.querySelector("button");
-
-    // Store original text
     const originalText = button.innerHTML;
 
-    // Loading state
-    button.innerHTML = "Sending...";
-    button.disabled = true;
+button.innerHTML = "Sending...";
+button.disabled = true;
 
-    emailjs.send(
-  "service_lurvzf3",
-  "template_5ikyn4f",
-  {
-    from_name: this.querySelector("input[type='text']").value,
-        from_email: this.querySelector("input[type='email']").value,
-        message: this.querySelector("textarea").value
-      },
-      "I0bQVvInt_gXvNDtR"
-    )
+status.textContent = "";
 
-    .then(() => {
+    try {
 
-      button.innerHTML = "Message Sent ✓";
+      const formData = new FormData(this);
 
-      alert("Message sent successfully!");
+      const response = await fetch(
+        "https://api.web3forms.com/submit",
+        {
+          method: "POST",
+          body: formData
+        }
+      );
 
-      this.reset();
+      const result = await response.json();
 
-      setTimeout(() => {
-        button.innerHTML = originalText;
-        button.disabled = false;
-      }, 2000);
+if (result.success) {
 
-    })
+  status.style.color = "green";
+  status.textContent = "✅ Message sent successfully!";
 
-    .catch((error) => {
+  button.innerHTML = "Message Sent ✓";
 
-      console.error("EmailJS Error:", error);
+  this.reset();
 
-      button.innerHTML = "Failed";
+}
 
-      alert("Failed to send message.");
+else {
 
-      setTimeout(() => {
-        button.innerHTML = originalText;
-        button.disabled = false;
-      }, 2000);
+  status.style.color = "red";
+  status.textContent = "❌ Failed to send message.";
 
-    });
+  button.innerHTML = "Failed";
+
+}
+
+    } catch (error) {
+
+  console.error(error);
+
+  status.style.color = "red";
+  status.textContent = "❌ Network error. Please try again.";
+
+  button.innerHTML = "Failed";
+
+}
+
+    setTimeout(() => {
+      button.innerHTML = originalText;
+      button.disabled = false;
+    }, 2000);
 
   });
 
@@ -127,19 +136,31 @@ if (contactForm && typeof emailjs !== "undefined") {
 // =========================
 // SPLASH SCREEN CONTROL
 // =========================
+const splash = document.getElementById("splash-screen");
 
-window.addEventListener("load", () => {
-  const splash = document.getElementById("splash-screen");
+if (splash) {
 
-  if (!splash) return;
+  if (localStorage.getItem("splashShown")) {
 
-  // allow browser paint first (prevents flash glitches)
-  requestAnimationFrame(() => {
-    setTimeout(() => {
-      splash.classList.add("hide");
-    }, 600); // short, smooth exit animation
-  });
-});
+    splash.remove();
+
+  } else {
+
+    splash.style.display = "flex";
+
+    localStorage.setItem("splashShown", "true");
+
+    window.addEventListener("load", () => {
+
+      setTimeout(() => {
+        splash.classList.add("hide");
+      }, 600);
+
+    });
+
+  }
+
+}
 
 // =========================
 // SCROLL PROGRESS BAR
@@ -248,3 +269,81 @@ document.querySelectorAll(".nav-links a").forEach(link => {
     document.querySelector(".nav-links").classList.remove("active");
   });
 });
+
+// =========================
+// DESIGN GALLERY LIGHTBOX
+// =========================
+
+const designCards = document.querySelectorAll(".design-card");
+const lightbox = document.getElementById("designLightbox");
+
+if (lightbox && designCards.length) {
+
+  const lightboxImage = document.getElementById("lightboxImage");
+  const lightboxTitle = document.getElementById("lightboxTitle");
+  const lightboxTag = document.getElementById("lightboxTag");
+  const lightboxClose = document.getElementById("lightboxClose");
+  const lightboxPrev = document.getElementById("lightboxPrev");
+  const lightboxNext = document.getElementById("lightboxNext");
+
+  let currentIndex = 0;
+
+  function openLightbox(index) {
+    currentIndex = index;
+    const card = designCards[currentIndex];
+
+    const img = card.querySelector(".design-image img");
+    const title = card.querySelector(".design-caption h4");
+    const tag = card.querySelector(".design-caption span");
+
+    lightboxImage.src = img.src;
+    lightboxImage.alt = img.alt;
+    lightboxTitle.textContent = title ? title.textContent : "";
+    lightboxTag.textContent = tag ? tag.textContent : "";
+
+    lightbox.classList.add("active");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("active");
+    document.body.style.overflow = "";
+  }
+
+  function showNext() {
+    currentIndex = (currentIndex + 1) % designCards.length;
+    openLightbox(currentIndex);
+  }
+
+  function showPrev() {
+    currentIndex = (currentIndex - 1 + designCards.length) % designCards.length;
+    openLightbox(currentIndex);
+  }
+
+  designCards.forEach((card, index) => {
+    card.querySelector(".design-image").addEventListener("click", () => {
+      openLightbox(index);
+    });
+  });
+
+  lightboxClose.addEventListener("click", closeLightbox);
+  lightboxNext.addEventListener("click", showNext);
+  lightboxPrev.addEventListener("click", showPrev);
+
+  // Close when clicking the dark backdrop (not the image/content itself)
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  // Keyboard controls
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("active")) return;
+
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowRight") showNext();
+    if (e.key === "ArrowLeft") showPrev();
+  });
+
+}
