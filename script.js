@@ -140,7 +140,14 @@ const splash = document.getElementById("splash-screen");
 
 if (splash) {
 
-  if (localStorage.getItem("splashShown")) {
+  const SPLASH_INTERVAL = 24 * 60 * 60 * 1000; // 24 hours
+  const lastShown = localStorage.getItem("splashShownAt");
+  const now = Date.now();
+
+  const shouldShowSplash =
+    !lastShown || (now - Number(lastShown)) > SPLASH_INTERVAL;
+
+  if (!shouldShowSplash) {
 
     splash.remove();
 
@@ -148,7 +155,7 @@ if (splash) {
 
     splash.style.display = "flex";
 
-    localStorage.setItem("splashShown", "true");
+    localStorage.setItem("splashShownAt", String(now));
 
     window.addEventListener("load", () => {
 
