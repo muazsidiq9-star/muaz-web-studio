@@ -274,8 +274,9 @@ document.querySelectorAll(".nav-links a").forEach(link => {
 
 const designCards = document.querySelectorAll(".design-card");
 const lightbox = document.getElementById("designLightbox");
+const aboutPhotoFrame = document.querySelector(".about-photo-frame");
 
-if (lightbox && designCards.length) {
+if (lightbox && (designCards.length || aboutPhotoFrame)) {
 
   const lightboxImage = document.getElementById("lightboxImage");
   const lightboxTitle = document.getElementById("lightboxTitle");
@@ -286,6 +287,19 @@ if (lightbox && designCards.length) {
 
   let currentIndex = 0;
 
+  // Shared renderer — used by both the design gallery (with prev/next)
+  // and single standalone images like the profile photo (no prev/next)
+  function renderLightbox(src, alt, title, tag, showNav) {
+    lightboxImage.src = src;
+    lightboxImage.alt = alt || "";
+    lightboxTitle.textContent = title || "";
+    lightboxTag.textContent = tag || "";
+
+    lightbox.classList.toggle("single-image", !showNav);
+    lightbox.classList.add("active");
+    document.body.style.overflow = "hidden";
+  }
+
   function openLightbox(index) {
     currentIndex = index;
     const card = designCards[currentIndex];
@@ -294,13 +308,13 @@ if (lightbox && designCards.length) {
     const title = card.querySelector(".design-caption h4");
     const tag = card.querySelector(".design-caption span");
 
-    lightboxImage.src = img.src;
-    lightboxImage.alt = img.alt;
-    lightboxTitle.textContent = title ? title.textContent : "";
-    lightboxTag.textContent = tag ? tag.textContent : "";
-
-    lightbox.classList.add("active");
-    document.body.style.overflow = "hidden";
+    renderLightbox(
+      img.src,
+      img.alt,
+      title ? title.textContent : "",
+      tag ? tag.textContent : "",
+      true
+    );
   }
 
   function closeLightbox() {
@@ -309,11 +323,13 @@ if (lightbox && designCards.length) {
   }
 
   function showNext() {
+    if (!designCards.length) return;
     currentIndex = (currentIndex + 1) % designCards.length;
     openLightbox(currentIndex);
   }
 
   function showPrev() {
+    if (!designCards.length) return;
     currentIndex = (currentIndex - 1 + designCards.length) % designCards.length;
     openLightbox(currentIndex);
   }
@@ -323,6 +339,15 @@ if (lightbox && designCards.length) {
       openLightbox(index);
     });
   });
+
+  if (aboutPhotoFrame) {
+    aboutPhotoFrame.style.cursor = "pointer";
+    aboutPhotoFrame.addEventListener("click", () => {
+      const img = aboutPhotoFrame.querySelector("img");
+      const badge = aboutPhotoFrame.querySelector(".about-photo-badge");
+      renderLightbox(img.src, img.alt, badge ? badge.textContent.trim() : "", "", false);
+    });
+  }
 
   lightboxClose.addEventListener("click", closeLightbox);
   lightboxNext.addEventListener("click", showNext);

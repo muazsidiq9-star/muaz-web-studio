@@ -541,61 +541,59 @@ header{
   justify-content: center;
 }
 
-.about-card{
+/* Profile photo frame — replaces the old placeholder icon card */
+.about-photo-frame{
+  position: relative;
   width: 100%;
   max-width: 420px;
-
-  background: var(--white-color);
-
-  padding: 50px 40px;
-
   border-radius: 24px;
-
-  box-shadow:
-    0 10px 40px rgba(0,0,0,0.06);
-
-  text-align: center;
-
-  transition: 0.3s ease;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.about-card:hover{
+.about-photo-frame:hover{
   transform: translateY(-6px);
+  box-shadow: 0 16px 50px rgba(0,0,0,0.14);
 }
 
-.about-card i{
-  width: 90px;
-  height: 90px;
+.about-photo-frame img{
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
 
-  display: flex;
+.about-photo-frame:hover .design-zoom-hint{
+  opacity: 1;
+}
+
+.about-photo-badge{
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  white-space: nowrap;
 
-  margin: auto auto 25px;
+  background: rgba(11, 18, 32, 0.72);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(59, 130, 246, 0.35);
 
-  border-radius: 50%;
-
-  background: rgba(37,99,235,0.1);
-
-  color: var(--primary-color);
-
-  font-size: 2rem;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
 }
 
-.about-card i::before {
-  display: inline-block;
-}
-
-.about-card h3{
-  font-family: 'Poppins', sans-serif;
-  font-size: 1.6rem;
-
-  margin-bottom: 15px;
-}
-
-.about-card p{
-  color: var(--text-color);
-  line-height: 1.8;
+@media (max-width: 480px){
+  .about-photo-badge{
+    font-size: 0.7rem;
+    padding: 6px 12px;
+  }
 }
 
 /* RIGHT SIDE */
@@ -1705,10 +1703,6 @@ header{
     font-size: 0.85rem;
   }
 
-  .about-card{
-    padding: 40px 25px;
-  }
-
   .about-content h2,
   .section-header h2{
     font-size: 1.9rem;
@@ -2406,10 +2400,6 @@ video{
   color: var(--primary-color) !important;
 }
 
-.about-card .fa-solid {
-  color: var(--primary-color) !important;
-}
-
 .case-card .fa-solid {
   color: var(--primary-color) !important;
 }
@@ -2730,6 +2720,15 @@ section,
   background: rgba(255,255,255,0.25);
 }
 
+/* Single-image mode (e.g. the About photo) — no prev/next to cycle through */
+.design-lightbox.single-image .lightbox-nav{
+  display: none;
+}
+
+.design-lightbox.single-image #lightboxTag:empty{
+  display: none;
+}
+
 .lightbox-prev{
   margin-right: 20px;
 }
@@ -2851,7 +2850,7 @@ section,
 .pulse-dot {
   width: 8px;
   height: 8px;
-  background: var(--neon-green);
+  background: rgb(1, 190, 17);
   border-radius: 50%;
   animation: pulse 2s ease-in-out infinite;
 }
@@ -2927,7 +2926,7 @@ section,
 }
 
 .hero-techy .scroll-hint {
-  color: rgba(255,255,255,0.4);
+  color: var(--dark-color);
 }
 
 /* Neon buttons */
@@ -3225,7 +3224,7 @@ section,
   .scroll-hint {
     bottom: 12px !important;
     font-size: 11px !important;
-    opacity: 0.4 !important;
+    opacity: 0.9 !important;
     z-index: 20 !important;
   }
 }
@@ -3305,7 +3304,7 @@ body:not(.dark) .system-badge {
 }
 
 body:not(.dark) .pulse-dot {
-  background: var(--primary-color);
+  background: rgb(1, 190, 17);
 }
 
 /* Hero tag pill */
