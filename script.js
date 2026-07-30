@@ -140,7 +140,14 @@ const splash = document.getElementById("splash-screen");
 
 if (splash) {
 
-  if (localStorage.getItem("splashShown")) {
+  const SPLASH_INTERVAL = 24 * 60 * 60 * 1000; // 24 hours
+  const lastShown = localStorage.getItem("splashShownAt");
+  const now = Date.now();
+
+  const shouldShowSplash =
+    !lastShown || (now - Number(lastShown)) > SPLASH_INTERVAL;
+
+  if (!shouldShowSplash) {
 
     splash.remove();
 
@@ -148,7 +155,7 @@ if (splash) {
 
     splash.style.display = "flex";
 
-    localStorage.setItem("splashShown", "true");
+    localStorage.setItem("splashShownAt", String(now));
 
     window.addEventListener("load", () => {
 
@@ -163,51 +170,69 @@ if (splash) {
 }
 
 // =========================
-// SCROLL PROGRESS BAR
+// SCROLL PROGRESS BAR + ACTIVE NAV + SCROLL-TO-TOP BUTTON
+// (merged into a single rAF-throttled scroll handler so the
+//  browser isn't recalculating layout multiple times per scroll tick)
 // =========================
 
-window.addEventListener("scroll", () => {
-
-  const scrollTop = window.scrollY;
-  const docHeight = document.body.scrollHeight - window.innerHeight;
-
-  const scrollPercent = (scrollTop / docHeight) * 100;
-
-  document.getElementById("progress-bar").style.width =
-    scrollPercent + "%";
-});
-
-// =========================
-// ACTIVE NAV ON SCROLL
-// =========================
-
+const progressBarEl = document.getElementById("progress-bar");
 const sections = document.querySelectorAll("section");
 const navLinkItems = document.querySelectorAll(".nav-links a");
+const scrollBtn = document.getElementById("scrollTopBtn");
 
-window.addEventListener("scroll", () => {
+let scrollTicking = false;
 
+function handleScrollUpdate() {
+
+  const scrollTop = window.scrollY;
+
+  // Progress bar
+  if (progressBarEl) {
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBarEl.style.width = scrollPercent + "%";
+  }
+
+  // Active nav link
   let current = "";
-
   sections.forEach(section => {
-
     const sectionTop = section.offsetTop;
     const sectionHeight = section.clientHeight;
-
-    if(pageYOffset >= sectionTop - sectionHeight / 3){
+    if (scrollTop >= sectionTop - sectionHeight / 3) {
       current = section.getAttribute("id");
     }
-
   });
 
   navLinkItems.forEach(link => {
     link.classList.remove("active");
-
-    if(link.getAttribute("href") === "#" + current){
+    if (link.getAttribute("href") === "#" + current) {
       link.classList.add("active");
     }
   });
 
-});
+  // Scroll-to-top button visibility
+  if (scrollBtn) {
+    scrollBtn.style.display = scrollTop > 400 ? "block" : "none";
+  }
+
+  scrollTicking = false;
+}
+
+window.addEventListener("scroll", () => {
+  if (!scrollTicking) {
+    requestAnimationFrame(handleScrollUpdate);
+    scrollTicking = true;
+  }
+}, { passive: true });
+
+if (scrollBtn) {
+  scrollBtn.onclick = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  };
+}
 
 const phoneBtn = document.getElementById("copyPhone");
 
@@ -219,38 +244,11 @@ if (phoneBtn) {
     navigator.clipboard.writeText(phoneNumber);
 
     phoneBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-    
+
     setTimeout(() => {
       phoneBtn.innerHTML = '<i class="fa-solid fa-phone"></i> +234 705 972 8014';
     }, 2000);
   });
-}
-
-// =========================
-// SCROLL TO TOP BUTTON
-// =========================
-
-const scrollBtn = document.getElementById("scrollTopBtn");
-
-if (scrollBtn) {
-
-  window.addEventListener("scroll", () => {
-
-    if(window.scrollY > 400){
-      scrollBtn.style.display = "block";
-    } else {
-      scrollBtn.style.display = "none";
-    }
-
-  });
-
-  scrollBtn.onclick = () => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-};
-
 }
 
 document.getElementById("year").textContent = new Date().getFullYear();

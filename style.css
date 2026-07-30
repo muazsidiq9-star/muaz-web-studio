@@ -57,6 +57,9 @@ body{
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
+
+  /* Smooth theme-toggle switch */
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 body,
@@ -125,6 +128,8 @@ header{
   background: rgba(255,255,255,0.75);
 
   border-bottom: 1px solid rgba(0,0,0,0.05);
+
+  transition: background-color 0.4s ease, border-color 0.4s ease;
 }
 
 .navbar{
@@ -463,6 +468,57 @@ header{
   font-size: 1rem;
   line-height: 1.8;
   overflow-x: auto;
+}
+
+/* =========================
+   DESKTOP HERO — FIT WITHIN 100VH
+   (keeps everything from the top down to the
+   "WhatsApp Me" button inside one screen, and
+   scales gracefully on shorter laptop screens
+   instead of hard-cutting content off)
+========================= */
+@media (min-width: 993px){
+
+  .hero{
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    padding-top: clamp(90px, 11vh, 140px);
+    padding-bottom: clamp(20px, 3vh, 40px);
+    gap: clamp(30px, 5vw, 60px);
+    overflow: hidden;
+  }
+
+  .hero-text{
+    max-height: 100%;
+    overflow: hidden;
+  }
+
+  .hero h1{
+    font-size: clamp(2.2rem, 3vw + 1vh, 3.5rem);
+  }
+
+  .system-badge{
+    margin-bottom: clamp(10px, 2vh, 20px);
+  }
+
+  .hero-tag{
+    margin-bottom: clamp(12px, 2vh, 24px);
+  }
+
+  .hero-description{
+    margin-bottom: clamp(16px, 3vh, 35px);
+  }
+
+  .hero-image,
+  .code-card.terminal-style{
+    max-height: 68vh;
+  }
+
+  .code-card.terminal-style pre{
+    min-height: 160px;
+  }
 }
 
 /* =========================
@@ -1090,14 +1146,129 @@ header{
 
   text-align: center;
 
-  padding: 30px 8%;
+  padding: 60px 8% 30px;
 
   margin-top: 80px;
+
+  transition: background-color 0.4s ease, border-color 0.4s ease;
 }
 
 .footer p{
   font-size: 0.95rem;
   opacity: 0.9;
+}
+
+/* ---------- Footer: multi-column layout ---------- */
+.footer-main{
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+  text-align: left;
+  max-width: 1100px;
+  margin: 0 auto 40px;
+}
+
+.footer-brand .logo{
+  margin-bottom: 14px;
+}
+
+.footer-brand p{
+  font-size: 0.9rem;
+  line-height: 1.6;
+  opacity: 0.75;
+  max-width: 320px;
+}
+
+.footer-links,
+.footer-contact{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links h4,
+.footer-contact h4{
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--dark-color);
+}
+
+.footer-links a,
+.footer-contact a{
+  font-size: 0.9rem;
+  color: var(--text-color);
+  opacity: 0.8;
+  text-decoration: none;
+  transition: color 0.25s ease, opacity 0.25s ease;
+  width: fit-content;
+}
+
+.footer-contact a i{
+  width: 16px;
+  color: var(--primary-color);
+  margin-right: 6px;
+}
+
+.footer-links a:hover,
+.footer-contact a:hover{
+  color: var(--primary-color);
+  opacity: 1;
+}
+
+/* ---------- Footer: tech stack strip ---------- */
+.footer-stack{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(59, 130, 246, 0.1);
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.stack-tag{
+  padding: 4px 12px;
+  border-radius: 50px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--primary-color);
+}
+
+.footer-bottom{
+  text-align: center;
+  padding-top: 10px;
+}
+
+.footer-bottom p{
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+@media (max-width: 768px){
+  .footer-main{
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .footer-brand .logo{
+    justify-content: center;
+  }
+
+  .footer-brand p{
+    max-width: none;
+    margin: 0 auto;
+  }
+
+  .footer-links,
+  .footer-contact{
+    align-items: center;
+  }
 }
 
 /* =========================
@@ -1272,7 +1443,7 @@ header{
 .scroll-hint{
   position: absolute;
   bottom: 20px;
-  top: 680px;
+  
   left: 50%;
   transform: translateX(-50%);
 
@@ -1466,10 +1637,6 @@ header{
   
   .hero-tag{
     font-size: 0.75rem;
-  }
-
-  .scroll-hint{
-    top: 680px;
   }
 
   .hero-description{
@@ -2596,5 +2763,648 @@ section,
     right: 5%;
     width: 40px;
     height: 40px;
+  }
+}
+
+/* ============================================================
+   TECHY UPGRADES — Muaz Web Studio v6
+   Hero simplified to one signature move: the live-typing terminal
+   card, over an ambient matrix-rain background. Video layer, grid,
+   floating orbs, and corner brackets were removed as competing
+   decoration — see conversation for reasoning.
+============================================================ */
+
+/* ---------- Neon Color Variables ---------- */
+:root {
+  --neon-green: #3b82f6;
+  --neon-cyan: #00d4ff;
+  --neon-magenta: #ff0088;
+  --neon-glow: rgba(59, 130, 246, 0.3);
+  --neon-glow-cyan: rgba(0, 212, 255, 0.3);
+  --tech-bg: #0a0a0f;
+}
+
+/* ---------- Matrix Rain Canvas ---------- */
+#matrixCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.16;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+/* ---------- CRT Scanlines ---------- */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  opacity: 0.5;
+  transition: opacity 0.5s ease;
+}
+
+/* ---------- Hero Techy Background ---------- */
+.hero-techy {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0a0a0f 0%, #0f172a 50%, #0a0a0f 100%) !important;
+  transition: background 0.5s ease;
+}
+
+.hero-techy::before,
+.hero-techy::after {
+  display: none !important;
+}
+
+/* System badge */
+.system-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  border-radius: 50px;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--neon-green);
+  background: rgba(59, 130, 246, 0.05);
+  backdrop-filter: blur(10px);
+  margin-bottom: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  position: relative;
+  z-index: 3;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--neon-green);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 10px var(--neon-green); }
+  50% { opacity: 0.35; box-shadow: 0 0 25px var(--neon-green); }
+}
+
+/* Glitch text effect */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  color: #fff;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-text::before {
+  color: var(--neon-magenta);
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  animation: glitch-1 3.5s infinite;
+}
+
+.glitch-text::after {
+  color: var(--neon-cyan);
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  animation: glitch-2 3.5s infinite;
+}
+
+@keyframes glitch-1 {
+  0%, 90%, 100% { transform: translate(0); }
+  92% { transform: translate(-3px, 1px); }
+  94% { transform: translate(3px, -1px); }
+  96% { transform: translate(-2px, 2px); }
+}
+
+@keyframes glitch-2 {
+  0%, 90%, 100% { transform: translate(0); }
+  91% { transform: translate(3px, -1px); }
+  93% { transform: translate(-3px, 1px); }
+  95% { transform: translate(2px, -2px); }
+}
+
+/* Hero text overrides for dark techy look */
+.hero-techy .hero-tag {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--neon-green);
+  border: 1px solid rgba(59, 130, 246, 0.12);
+  position: relative;
+  z-index: 3;
+}
+
+.hero-techy h1 {
+  color: #fff;
+  text-shadow: 0 0 50px rgba(59, 130, 246, 0.12);
+  position: relative;
+  z-index: 3;
+}
+
+.hero-techy .hero-description {
+  color: rgba(255,255,255,0.6);
+  position: relative;
+  z-index: 3;
+}
+
+.hero-techy .scroll-hint {
+  color: rgba(255,255,255,0.4);
+}
+
+/* Neon buttons */
+.hero-techy .primary-btn {
+  background: linear-gradient(135deg, var(--neon-green), #2563eb);
+  color: #0a0a0f;
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.25), 0 4px 15px rgba(0,0,0,0.3);
+  border: none;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 3;
+}
+
+.hero-techy .primary-btn:hover {
+  box-shadow: 0 0 45px rgba(59, 130, 246, 0.4), 0 8px 30px rgba(0,0,0,0.4);
+  transform: translateY(-3px);
+}
+
+.hero-techy .secondary-btn {
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: var(--neon-green);
+  background: rgba(59, 130, 246, 0.05);
+  position: relative;
+  z-index: 3;
+}
+
+.hero-techy .secondary-btn:hover {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+/* Terminal code card */
+.code-card.terminal-style {
+  background: rgba(15, 15, 25, 0.92);
+  border: 1px solid rgba(59, 130, 246, 0.12);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(59, 130, 246, 0.06);
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 500px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.code-card.terminal-style .code-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  margin-bottom: 0;
+}
+
+.code-card.terminal-style .code-header .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: block;
+}
+
+.code-card.terminal-style .code-header .dot.red { background: #ff5f56; }
+.code-card.terminal-style .code-header .dot.yellow { background: #ffbd2e; }
+.code-card.terminal-style .code-header .dot.green { background: #27c93f; }
+
+.code-card.terminal-style .code-title {
+  margin-left: auto;
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+}
+
+.code-card.terminal-style pre {
+  color: var(--neon-green);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  padding: 22px;
+  min-height: 220px;
+  overflow-x: auto;
+}
+
+.code-card.terminal-style .cursor {
+  color: var(--neon-green);
+  animation: blink 1s step-end infinite;
+  font-family: 'JetBrains Mono', monospace;
+  margin-left: 22px;
+  margin-bottom: 22px;
+  display: inline-block;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- Neon card accents ---------- */
+.service-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(59, 130, 246, 0.15);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08), 0 0 25px rgba(59, 130, 246, 0.05);
+}
+
+/* Project cards neon hover */
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.15);
+}
+
+/* Section header gradient underline */
+.section-header h2 {
+  position: relative;
+}
+
+.section-header h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+  margin: 15px auto 0;
+  border-radius: 3px;
+}
+
+/* ---------- Splash screen techy ---------- */
+#splash-screen {
+  background: #0a0a0f;
+}
+
+.splash-content h1 {
+  color: #fff;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.splash-content p {
+  color: var(--neon-green);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 2px;
+}
+
+.loader {
+  border-color: rgba(59, 130, 246, 0.12);
+  border-top-color: var(--neon-green);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.08);
+}
+
+/* ---------- Contact form neon focus ---------- */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--neon-green);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* ---------- Footer top glow ---------- */
+.footer {
+  border-top: 1px solid rgba(59, 130, 246, 0.06);
+}
+
+/* ---------- Responsive techy tweaks ---------- */
+@media (max-width: 992px) {
+  .hero-techy {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .system-badge {
+    font-size: 10px;
+    padding: 6px 14px;
+    letter-spacing: 1.5px;
+  }
+  .glitch-text {
+    font-size: inherit;
+  }
+  .hero-techy h1 {
+    font-size: 2rem;
+  }
+  .code-card.terminal-style {
+    max-width: 100%;
+  }
+  .code-card.terminal-style pre {
+    font-size: 11px;
+    min-height: 180px;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero-techy h1 {
+    font-size: 1.7rem;
+  }
+}
+
+
+/* ============================================================
+   HERO MOBILE FIXES — prevent content cutoff
+============================================================ */
+
+@media (max-width: 768px) {
+  .hero-techy {
+    min-height: auto !important;
+    min-height: 100svh !important;
+    padding-top: 100px !important;
+    padding-bottom: 70px !important;
+    gap: 30px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  .hero-techy .hero-text {
+    order: 1;
+    width: 100%;
+  }
+
+  .hero-techy .hero-image {
+    order: 2;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .hero-techy .system-badge {
+    font-size: 9px;
+    padding: 6px 14px;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+  }
+
+  .hero-techy .hero-tag {
+    font-size: 0.7rem;
+    padding: 8px 14px;
+    margin-bottom: 16px;
+  }
+
+  .hero-techy h1 {
+    font-size: 1.6rem !important;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .hero-techy .hero-description {
+    font-size: 0.88rem !important;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .hero-techy .hero-buttons {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .hero-techy .primary-btn,
+  .hero-techy .secondary-btn {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+
+  .code-card.terminal-style {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .code-card.terminal-style pre {
+    font-size: 11px;
+    min-height: 160px;
+    padding: 16px;
+  }
+
+  .scroll-hint {
+    bottom: 12px !important;
+    font-size: 11px !important;
+    opacity: 0.4 !important;
+    z-index: 20 !important;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero-techy {
+    padding-top: 90px !important;
+    padding-bottom: 60px !important;
+  }
+
+  .hero-techy h1 {
+    font-size: 1.45rem !important;
+  }
+
+  .hero-techy .hero-description {
+    font-size: 0.82rem !important;
+  }
+}
+
+
+/* ============================================================
+   CODE CARD HEADER FIX — prevent title cutoff on mobile
+============================================================ */
+
+.code-card.terminal-style .code-header {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.code-card.terminal-style .code-title {
+  margin-left: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .code-card.terminal-style .code-header {
+    padding: 10px 14px;
+    gap: 6px 10px;
+  }
+
+  .code-card.terminal-style .code-header .dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .code-card.terminal-style .code-title {
+    font-size: 10px;
+    width: 100%;
+    margin-left: 0;
+    text-align: right;
+    flex-basis: 100%;
+  }
+}
+
+/* ============================================================
+   HERO LIGHT-MODE RESPONSE — Muaz Web Studio v5
+   The techy hero (matrix rain, neon grid, terminal card) was
+   previously hardcoded dark with !important. This section makes
+   it flip to a light "techy" look when the theme toggle is off,
+   instead of forcing dark regardless of the site theme.
+============================================================ */
+
+/* Hero background + overlay */
+body:not(.dark) .hero-techy {
+  background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #f8fafc 100%) !important;
+}
+
+/* System badge */
+body:not(.dark) .system-badge {
+  border-color: rgba(37, 99, 235, 0.25);
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--primary-color);
+}
+
+body:not(.dark) .pulse-dot {
+  background: var(--primary-color);
+}
+
+/* Hero tag pill */
+body:not(.dark) .hero-techy .hero-tag {
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--primary-color);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+/* Headline + glitch text */
+body:not(.dark) .hero-techy h1 {
+  color: var(--dark-color);
+  text-shadow: none;
+  transition: color 0.4s ease;
+}
+
+body:not(.dark) .glitch-text {
+  color: var(--dark-color);
+  transition: color 0.4s ease;
+}
+
+body:not(.dark) .hero-techy .hero-description {
+  color: var(--text-color);
+}
+
+body:not(.dark) .hero-techy .scroll-hint {
+  color: rgba(15, 23, 42, 0.45);
+}
+
+/* Buttons */
+body:not(.dark) .hero-techy .primary-btn {
+  background: linear-gradient(135deg, var(--primary-color), #64a5f6);
+  color: #fff;
+  box-shadow: 0 10px 25px rgba(37,99,235,0.3), none;
+}
+
+body:not(.dark) .hero-techy .primary-btn:hover {
+  box-shadow: 0 15px 35px rgba(37,99,235,0.4);
+}
+
+body:not(.dark) .hero-techy .secondary-btn {
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  color: var(--primary-color);
+  background: rgba(37, 99, 235, 0.05);
+}
+
+body:not(.dark) .hero-techy .secondary-btn:hover {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.4);
+}
+
+/* Terminal code card — light IDE look instead of forced dark */
+body:not(.dark) .code-card.terminal-style {
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  box-shadow: 0 20px 60px rgba(15,23,42,0.1), 0 0 30px rgba(37,99,235,0.05);
+}
+
+body:not(.dark) .code-card.terminal-style .code-header {
+  border-bottom: 1px solid rgba(15,23,42,0.07);
+}
+
+body:not(.dark) .code-card.terminal-style .code-title {
+  color: rgba(15,23,42,0.35);
+}
+
+body:not(.dark) .code-card.terminal-style pre,
+body:not(.dark) .code-card.terminal-style .cursor {
+  color: var(--primary-color);
+}
+
+/* Matrix rain + scanlines — dim to a subtle texture instead of a
+   dark smear over a light background */
+body:not(.dark) #matrixCanvas {
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+}
+
+body:not(.dark) .scanlines {
+  opacity: 0.25;
+}
+
+/* ============================================================
+   PERFORMANCE — reduce compositing cost on smaller/lower-power
+   devices (fixed header blur is one of the more expensive effects
+   to keep recalculating during scroll)
+============================================================ */
+@media (max-width: 768px) {
+  header {
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* Respect users who've asked for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .glitch-text::before,
+  .glitch-text::after,
+  .pulse-dot,
+  #scrollTopBtn {
+    animation: none !important;
   }
 }

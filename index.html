@@ -3,1156 +3,509 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
   <meta name="google" content="notranslate">
+  <title>Muaz Web Studio — Web Design, Development & Digital Craft</title>
+  <meta name="description" content="Muaz Web Studio builds responsive websites, educational management systems, and custom digital solutions for businesses, schools, and personal brands — plus the branding and graphic design that brings them to life.">
+  <link rel="canonical" href="https://muazwebstudio.netlify.app/">
 
-  <title>Muaz Web Studio</title>
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://muazwebstudio.netlify.app/">
+  <meta property="og:title" content="Muaz Web Studio — Web Design, Development & Digital Craft">
+  <meta property="og:description" content="Responsive websites, educational management systems, and custom digital solutions for businesses, schools, and personal brands — built with clean code and purposeful design.">
+  <meta property="og:image" content="https://muazwebstudio.netlify.app/screenshots/muaz-web-studio.png">
 
-  <!-- Google Fonts -->
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Muaz Web Studio — Web Design, Development & Digital Craft">
+  <meta name="twitter:description" content="Responsive websites, educational management systems, and custom digital solutions for businesses, schools, and personal brands.">
+  <meta name="twitter:image" content="https://muazwebstudio.netlify.app/screenshots/muaz-web-studio.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-  
-<!-- Main favicon -->
-<link rel="icon" type="image/png" href="/favicon.ico">
-
-<!-- Apple touch icon -->
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-
-<!-- Standard favicons -->
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-
-<!-- Web App Manifest -->
-<link rel="manifest" href="/site.webmanifest">
-  
-  <!-- Font Awesome -->
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-  <link rel="stylesheet" href="style.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
-
- <div id="splash-screen">
+<canvas id="matrixCanvas"></canvas>
+<div class="scanlines"></div>
+<div id="splash-screen">
   <div class="splash-content">
-
-  <a href="index.html" class="splash-logo">
-   <img src="images/logo.png" alt="Muaz Web Studio Logo">
-  </a>
-
-  <h1>Muaz Web Studio</h1>
-  <p>Design • Development • Digital Craft</p>
-
-  <div class="loader"></div>
-
+    <a href="index.html" class="splash-logo"><img src="images/logo.png" alt="Muaz Web Studio Logo"></a>
+    <h1>Muaz Web Studio</h1>
+    <p>Design • Development • Digital Craft</p>
+    <div class="loader"></div>
+  </div>
 </div>
-</div>
-
 <div id="progress-bar"></div>
-
-  <!-- ================= NAVBAR ================= -->
-  <header>
-    <nav class="navbar">
-
-<a href="index.html" class="logo">
-  <img src="images/logo.png" alt="Muaz Web Studio Logo">
-  <span><b class="brand-name">Muaz</b> Web Studio</span>
-</a>
-
-
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#hero">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#process">Process</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#graphic-design">Graphic Design</a></li>
-    <li><a href="case-studies.html">Case Studies</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  
-  <div class="nav-actions">
-
-  <div class="theme-toggle" id="themeToggle">
-    <i class="fa-solid fa-moon"></i>
-  </div>
-
-  <div class="hamburger" id="hamburger">
-    <i class="fa-solid fa-bars"></i>
-  </div>
-
-</div>
-
-</nav>
-  </header>
-
-
-<!-- ================= HERO SECTION ================= -->
-<section id="hero" class="hero reveal">
-
-  <a href="#contact" class="scroll-hint">
-    ↓ Scroll to explore
-  </a>
-
-  <!-- LEFT -->
+<header>
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="Muaz Web Studio Logo">
+      <span><b class="brand-name">Muaz</b> Web Studio</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#graphic-design">Graphic Design</a></li>
+      <li><a href="case-studies.html">Case Studies</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="theme-toggle" id="themeToggle"><i class="fa-solid fa-moon"></i></div>
+      <div class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></div>
+    </div>
+  </nav>
+</header>
+<section id="hero" class="hero hero-techy reveal">
+  <a href="#contact" class="scroll-hint">↓ Scroll to explore</a>
   <div class="hero-text">
-
-    <p class="hero-tag">
-      Web Design • Development • Graphic Design
-    </p>
-
+    <div class="system-badge">
+      <span class="pulse-dot"></span>
+      System Online — Available for Projects
+    </div>
+    <p class="hero-tag">Web Design • Development • Graphic Design</p>
     <h1>
-      Modern Websites & Standout Visuals<br>
+      <span class="glitch-text" data-text="Modern Websites">Modern Websites</span> & Standout Visuals<br>
       Built for Growth
     </h1>
-
     <p class="hero-description">
       Helping businesses, educational institutions, and personal brands
       establish a strong presence online through responsive websites,
-      management systems, and custom digital solutions — plus the
+      management systems, and custom digital solutions plus the
       certificates, flyers, social media content, and branding materials
       that bring their identity to life.
     </p>
-
     <div class="hero-buttons">
-
-      <a href="#projects" class="primary-btn">
-        View Projects
-      </a>
-
-      <a href="pricing.html" class="secondary-btn">
-        Get a Quote
-      </a>
-
-      <a href="https://wa.me/2347059728014" target="_blank" class="secondary-btn">
-        WhatsApp Me
-      </a>
-
+      <a href="#projects" class="primary-btn">View Projects</a>
+      <a href="pricing.html" class="secondary-btn">Get a Quote</a>
+      <a href="https://wa.me/2347059728014" target="_blank" class="secondary-btn">WhatsApp Me</a>
     </div>
-
   </div>
-  
-  <!-- RIGHT -->
   <div class="hero-image">
-
-    <div class="code-card">
-
+    <div class="code-card terminal-style">
       <div class="code-header">
-        <span></span>
-        <span></span>
-        <span></span>
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="code-title">muaz@studio:~</span>
       </div>
-
-<pre>
-&lt;html&gt;
-  &lt;body&gt;
-    &lt;h1&gt;
-      Muaz Web Studio
-    &lt;/h1&gt;
-  &lt;/body&gt;
-&lt;/html&gt;
-</pre>
-
+      <pre id="live-code"></pre>
+      <span class="cursor">▋</span>
     </div>
-
   </div>
-
 </section>
-
-<!-- ================= ABOUT SECTION ================= -->
-
 <section class="about reveal" id="about">
-
-  <!-- LEFT SIDE -->
   <div class="about-image">
-
     <div class="about-card">
-
       <i class="fa-solid fa-code"></i>
-
-      <h3>
-        Creative Developer
-      </h3>
-
-      <p>
-        Building clean and modern
-        digital experiences with
-        design and code.
-      </p>
-
+      <h3>Creative Developer</h3>
+      <p>Building clean and modern digital experiences with design and code.</p>
     </div>
-
   </div>
-
-
-  <!-- RIGHT SIDE -->
   <div class="about-content">
-
-    <p class="section-tag">
-      About Me
-    </p>
-
-    <h2>
-      Passionate About Building
-      Modern & User-Friendly Websites
-    </h2>
-
+    <p class="section-tag">About Me</p>
+    <h2>Passionate About Building Modern & User-Friendly Websites</h2>
     <p class="about-text">
-I’m Muaz, a web designer and developer focused on creating clean, responsive, and professional websites for businesses, schools, and personal brands. My goal is to combine creativity with functionality to build websites that are not only visually appealing but also fast, user-friendly, and optimized to perform seamlessly across all devices.
-</p>
-
-
-    <!-- STATS -->
+      I’m Muaz, a web designer and developer focused on creating clean, responsive, and professional websites for businesses, schools, and personal brands. My goal is to combine creativity with functionality to build websites that are not only visually appealing but also fast, user-friendly, and optimized to perform seamlessly across all devices.
+    </p>
     <div class="about-stats">
-
       <div class="stat-box">
         <h3>Responsive</h3>
         <p>Mobile-Friendly Designs</p>
       </div>
-
       <div class="stat-box">
         <h3>Modern UI</h3>
         <p>Clean & Professional Layouts</p>
       </div>
-
       <div class="stat-box">
         <h3>Frontend</h3>
         <p>HTML, CSS & JavaScript</p>
       </div>
-
     </div>
-
   </div>
-
 </section>
-
-<!-- ================= SERVICES SECTION ================= -->
 
 <section class="services reveal" id="services">
-
-  <!-- SECTION HEADER -->
   <div class="section-header">
-
-    <p class="section-tag">
-      Services
-    </p>
-
-    <h2>
-      Solutions I Build
-    </h2>
-
+    <p class="section-tag">Services</p>
+    <h2>Solutions I Build</h2>
     <p class="section-description">
-      I design and develop modern digital solutions including websites,
-      e-commerce systems, and educational platforms tailored to help
-      businesses and institutions grow online.
+      I design and develop modern digital solutions including websites, e-commerce systems, and educational platforms tailored to help businesses and institutions grow online.
     </p>
-
   </div>
-
-  <!-- SERVICES GRID -->
   <div class="services-grid">
-
-    <!-- CARD 1 -->
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-building"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-building"></i></div>
       <h3>Business Websites</h3>
-      <p>
-        Professional websites for companies, brands, and organizations
-        designed to build trust and online presence.
-      </p>
+      <p>Professional websites for companies, brands, and organizations designed to build trust and online presence.</p>
     </div>
-
-    <!-- CARD 2 -->
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-school"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-school"></i></div>
       <h3>Educational Platforms</h3>
-      <p>
-        Institute and school systems with student registration, dashboards,
-        admissions, and learning features.
-      </p>
+      <p>Institute and school systems with student registration, dashboards, admissions, and learning features.</p>
     </div>
-
-    <!-- CARD 3 -->
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-cart-shopping"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-cart-shopping"></i></div>
       <h3>E-Commerce Systems</h3>
-      <p>
-        Online stores with product listings, ordering systems, and
-        smooth customer experience for sales and delivery.
-      </p>
+      <p>Online stores with product listings, ordering systems, and smooth customer experience for sales and delivery.</p>
     </div>
-
-    <!-- CARD 4 -->
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-layer-group"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-layer-group"></i></div>
       <h3>Landing Pages</h3>
-      <p>
-        High-converting landing pages designed to attract visitors,
-        generate leads, and increase conversions.
-      </p>
+      <p>High-converting landing pages designed to attract visitors, generate leads, and increase conversions.</p>
     </div>
-
-    <!-- CARD 5 -->
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-user"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-user"></i></div>
       <h3>Portfolio Websites</h3>
-      <p>
-        Personal branding websites for developers, freelancers,
-        students, and professionals.
-      </p>
+      <p>Personal branding websites for developers, freelancers, students, and professionals.</p>
     </div>
-
-    <!-- CARD 6 -->
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-gear"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-gear"></i></div>
       <h3>Custom Web Apps</h3>
-      <p>
-        Advanced web applications like dashboards, CBT systems,
-        management tools, and custom business solutions.
-      </p>
+      <p>Advanced web applications like dashboards, CBT systems, management tools, and custom business solutions.</p>
     </div>
-
   </div>
-
 </section>
-
-<!-- ================= HOW IT WORKS SECTION ================= -->
 
 <section class="how-it-works reveal" id="process">
-
-  <!-- HEADER -->
   <div class="section-header">
-
-    <p class="section-tag">
-      Process
-    </p>
-
-    <h2>
-      How I Work With Clients
-    </h2>
-
+    <p class="section-tag">Process</p>
+    <h2>How I Work With Clients</h2>
     <p class="section-description">
-      A simple, transparent workflow that ensures every project is
-      delivered smoothly, professionally, and on time.
+      A simple, transparent workflow that ensures every project is delivered smoothly, professionally, and on time.
     </p>
-
   </div>
-
-  <!-- STEPS -->
   <div class="services-grid">
-
-    <!-- STEP 1 -->
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-comments"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-comments"></i></div>
       <h3>Discussion</h3>
-      <p>
-        We start by understanding your idea, goals, and requirements
-        for the project in detail.
-      </p>
+      <p>We start by understanding your idea, goals, and requirements for the project in detail.</p>
     </div>
-
-    <!-- STEP 2 -->
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-pen-nib"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-pen-nib"></i></div>
       <h3>Planning & Design</h3>
-      <p>
-        I create a clean structure and modern UI design tailored to your
-        brand and audience.
-      </p>
+      <p>I create a clean structure and modern UI design tailored to your brand and audience.</p>
     </div>
-
-    <!-- STEP 3 -->
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-code"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-code"></i></div>
       <h3>Development</h3>
-      <p>
-        Your website is built using clean, fast, and responsive code
-        optimized for all devices.
-      </p>
+      <p>Your website is built using clean, fast, and responsive code optimized for all devices.</p>
     </div>
-
-    <!-- STEP 4 -->
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-vial-circle-check"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-vial-circle-check"></i></div>
       <h3>Testing</h3>
-      <p>
-        I test performance, responsiveness, and functionality to ensure
-        everything works perfectly.
-      </p>
+      <p>I test performance, responsiveness, and functionality to ensure everything works perfectly.</p>
     </div>
-
-    <!-- STEP 5 -->
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-rocket"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-rocket"></i></div>
       <h3>Delivery</h3>
-      <p>
-        Your project is deployed and delivered with full support and
-        guidance for smooth launch.
-      </p>
+      <p>Your project is deployed and delivered with full support and guidance for smooth launch.</p>
     </div>
-
-    <!-- STEP 6 -->
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-handshake"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-handshake"></i></div>
       <h3>Support</h3>
-      <p>
-        I provide post-launch support to ensure your system runs
-        smoothly and efficiently.
-      </p>
+      <p>I provide post-launch support to ensure your system runs smoothly and efficiently.</p>
     </div>
-
   </div>
-
 </section>
-
-<!-- ================= PROJECTS SECTION ================= -->
-
 <section class="projects reveal" id="projects">
-
-  <!-- SECTION HEADER -->
   <div class="section-header">
-
-    <p class="section-tag">
-      Projects
-    </p>
-
-    <h2>
-      Featured Work
-    </h2>
-
+    <p class="section-tag">Projects</p>
+    <h2>Featured Work</h2>
     <p class="section-description">
-      A selection of real-world projects I’ve designed and developed,
-      focused on functionality, performance, and user experience.
+      A selection of real-world projects I’ve designed and developed, focused on functionality, performance, and user experience.
     </p>
-
   </div>
-
-  <!-- PROJECTS GRID -->
   <div class="projects-grid">
-
-    <!-- PROJECT 1 -->
     <div class="project-card">
-
       <div class="project-media">
         <div class="media-slider">
-
-          <img src="screenshots/darululum.png" alt="">
-          <video autoplay muted loop playsinline>
-            <source src="videos/darululum-demo.mp4" type="video/mp4">
-          </video>
-          <img src="screenshots/darululum-exam.png" alt="">
-
+          <img src="screenshots/darululum.png" alt="Dar Al-Ulum Portal course dashboard">
+          <video autoplay muted loop playsinline><source src="videos/darululum-demo.mp4" type="video/mp4"></video>
+          <img src="screenshots/darululum-exam.png" alt="Dar Al-Ulum Portal CBT exam interface">
         </div>
       </div>
-
       <div class="project-content">
-
-        <h3>
-          Dar Al-Ulum Portal
-          <span class="featured-badge">Featured</span>
-        </h3>
-
-        <p>
-          Full educational management system with student registration,
-          CBT exams, admission letters, dashboards, and digital learning tools.
-        </p>
-
-        <div class="project-tags">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-          <span>Supabase</span>
-        </div>
-
+        <h3>Dar Al-Ulum Portal <span class="featured-badge">Featured</span></h3>
+        <p>Full educational management system with student registration, CBT exams, admission letters, dashboards, and digital learning tools.</p>
+        <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span></div>
         <div class="project-links">
-  <a href="darululum-case-study.html">
-    Case Study
-  </a>
-
-  <a href="https://darulhikam.netlify.app/courses" target="_blank">
-    Live Demo
-  </a>
-</div>
-
+          <a href="darululum-case-study.html">Case Study</a>
+          <a href="https://darulhikam.netlify.app/courses" target="_blank">Live Demo</a>
+        </div>
       </div>
     </div>
-
-    <!-- PROJECT 2 -->
     <div class="project-card">
-
       <div class="project-media">
         <div class="media-slider">
-
-          <img src="screenshots/muaz-web-studio.png" alt="">
-          <video autoplay muted loop playsinline>
-            <source src="videos/muaz-web-studio-demo.mp4" type="video/mp4">
-          </video>
-          <img src="screenshots/muaz-web-studio-exam.png" alt="">
-
+          <img src="screenshots/muaz-web-studio.png" alt="Muaz Web Studio portfolio homepage">
+          <video autoplay muted loop playsinline><source src="videos/muaz-web-studio-demo.mp4" type="video/mp4"></video>
+          <img src="screenshots/muaz-web-studio-exam.png" alt="Muaz Web Studio portfolio project detail view">
         </div>
       </div>
-
       <div class="project-content">
-
-        <h3>
-          Muaz Web Studio Portfolio
-        </h3>
-
-        <p>
-          Personal portfolio and agency website showcasing modern UI design,
-          responsive layouts, and frontend development practices.
-        </p>
-
-        <div class="project-tags">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-        </div>
-
+        <h3>Muaz Web Studio Portfolio</h3>
+        <p>Personal portfolio and agency website showcasing modern UI design, responsive layouts, and frontend development practices.</p>
+        <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
         <div class="project-links">
-  <a href="muaz-web-studio-case-study.html">
-    Case Study
-  </a>
-
-  <a href="https://muazwebstudio.netlify.app/" target="_blank">
-    Live Demo
-  </a>
-</div>
-
+          <a href="muaz-web-studio-case-study.html">Case Study</a>
+          <a href="https://muazwebstudio.netlify.app/" target="_blank">Live Demo</a>
+        </div>
       </div>
     </div>
-
-    <!-- PROJECT 3 -->
     <div class="project-card">
-
       <div class="project-media">
         <div class="media-slider">
-
-          <img src="screenshots/albayan.png" alt="">
-          <video autoplay muted loop playsinline>
-            <source src="videos/albayan-demo.mp4" type="video/mp4">
-          </video>
-          <img src="screenshots/albayan-exam.png" alt="">
-
+          <img src="screenshots/albayan.png" alt="Al-Bayan Institute Portal student dashboard">
+          <video autoplay muted loop playsinline><source src="videos/albayan-demo.mp4" type="video/mp4"></video>
+          <img src="screenshots/albayan-exam.png" alt="Al-Bayan Institute Portal exam interface">
         </div>
       </div>
-
       <div class="project-content">
-
-        <h3>
-          Al-Bayan Institute Portal
-          <span class="featured-badge">Featured</span>
-        </h3>
-
-        <p>
-          Educational platform designed for structured learning,
-          student engagement, and digital Islamic education systems.
-        </p>
-
-        <div class="project-tags">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-          <span>Supabase</span>
-        </div>
-
-       <div class="project-links">
-  <a href="albayan-portal-case-study.html">
-    Case Study
-  </a>
-
-  <a href="https://albayaninstitute.netlify.app/" target="_blank">
-    Live Demo
-  </a>
-</div>
-
-      </div>
-    </div>
-
-    <!-- PROJECT 4 -->
-    <div class="project-card">
-
-      <div class="project-media">
-        <div class="media-slider">
-
-          <img src="screenshots/albayan-landing.png" alt="">
-          <video autoplay muted loop playsinline>
-            <source src="videos/albayan-landing-demo.mp4" type="video/mp4">
-          </video>
-          <img src="screenshots/albayan-landing-exam.png" alt="">
-
-        </div>
-      </div>
-
-      <div class="project-content">
-
-        <h3>
-          Al-Bayan Landing Page
-          <span class="featured-badge">Conversion System</span>
-        </h3>
-
-        <p>
-          High-converting landing page designed to attract students,
-          present programs, and streamline registration flow.
-        </p>
-
-        <div class="project-tags">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-          <span>Supabase</span>
-        </div>
-
+        <h3>Al-Bayan Institute Portal <span class="featured-badge">Featured</span></h3>
+        <p>Educational platform designed for structured learning, student engagement, and digital Islamic education systems.</p>
+        <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span></div>
         <div class="project-links">
-  <a href="albayan-landing-case-study.html">
-    Case Study
-  </a>
-
-  <a href="https://albayan-institute.netlify.app/" target="_blank">
-    Live Demo
-  </a>
-</div>
-
+          <a href="albayan-portal-case-study.html">Case Study</a>
+          <a href="https://albayaninstitute.netlify.app/" target="_blank">Live Demo</a>
+        </div>
       </div>
     </div>
-    
-    <!-- PROJECT 5 -->
-<div class="project-card">
-
-  <div class="project-media">
-
-    <div class="media-slider">
-
-      <img src="screenshots/darulhikam-landing.png" alt="Dar Al-Ulum Landing Page">
-
-      <video autoplay muted loop playsinline>
-        <source src="videos/darulhikam-landing-demo.mp4" type="video/mp4">
-      </video>
-
-      <img src="screenshots/darulhikam-landing-exam.png" alt="Landing Page UI Preview">
-
+    <div class="project-card">
+      <div class="project-media">
+        <div class="media-slider">
+          <img src="screenshots/albayan-landing.png" alt="Al-Bayan landing page hero section">
+          <video autoplay muted loop playsinline><source src="videos/albayan-landing-demo.mp4" type="video/mp4"></video>
+          <img src="screenshots/albayan-landing-exam.png" alt="Al-Bayan landing page registration flow">
+        </div>
+      </div>
+      <div class="project-content">
+        <h3>Al-Bayan Landing Page <span class="featured-badge">Conversion System</span></h3>
+        <p>High-converting landing page designed to attract students, present programs, and streamline registration flow.</p>
+        <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span></div>
+        <div class="project-links">
+          <a href="albayan-landing-case-study.html">Case Study</a>
+          <a href="https://albayan-institute.netlify.app/" target="_blank">Live Demo</a>
+        </div>
+      </div>
     </div>
-
+    <div class="project-card">
+      <div class="project-media">
+        <div class="media-slider">
+          <img src="screenshots/darulhikam-landing.png" alt="Dar Al-Ulum Landing Page">
+          <video autoplay muted loop playsinline><source src="videos/darulhikam-landing-demo.mp4" type="video/mp4"></video>
+          <img src="screenshots/darulhikam-landing-exam.png" alt="Landing Page UI Preview">
+        </div>
+      </div>
+      <div class="project-content">
+        <h3>Dar Al-Ulum Landing Page <span class="featured-badge">Conversion Page</span></h3>
+        <p>A high-converting educational landing page designed to attract students, present academic programs clearly, and guide users into registration.</p>
+        <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span></div>
+        <div class="project-links">
+          <a href="darululum-landing-case-study.html">Case Study</a>
+          <a href="https://darulhikam-institute.netlify.app/" target="_blank">Live Demo</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-media">
+        <div class="media-slider">
+          <img src="screenshots/quickcart-home.png" alt="QuickCart Marketplace storefront concept">
+          <video autoplay muted loop playsinline><source src="videos/quickcart-demo.mp4" type="video/mp4"></video>
+          <img src="screenshots/quickcart-cart.png" alt="QuickCart Marketplace product listing concept">
+        </div>
+      </div>
+      <div class="project-content">
+        <h3>QuickCart Marketplace <span>(E-Commerce System)</span></h3>
+        <p>E-commerce platform concept with product listing, ordering system, and delivery workflow structure.</p>
+        <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>E-Commerce</span></div>
+        <div class="project-links">
+          <a href="quickcart-case-study.html">Project Roadmap</a>
+          <a href="#">Coming Soon</a>
+        </div>
+      </div>
+    </div>
   </div>
-
-  <div class="project-content">
-
-    <h3>
-      Dar Al-Ulum Landing Page
-      <span class="featured-badge">Conversion Page</span>
-    </h3>
-
-    <p>
-      A high-converting educational landing page designed to attract students,
-      present academic programs clearly, and guide users into registration.
-    </p>
-
-    <div class="project-tags">
-      <span>HTML</span>
-      <span>CSS</span>
-      <span>JavaScript</span>
-      <span>Supabase</span>
-    </div>
-
-    <div class="project-links">
-  <a href="darululum-landing-case-study.html">
-    Case Study
-  </a>
-
-  <a href="https://darulhikam-institute.netlify.app/" target="_blank">
-    Live Demo
-  </a>
-</div>
-
-  </div>
-
-</div>
-
-    <!-- PROJECT 6 -->
-    <div class="project-card">
-
-      <div class="project-media">
-        <div class="media-slider">
-
-          <img src="screenshots/alhalah.png" alt="">
-          <video autoplay muted loop playsinline>
-            <source src="videos/alhalah-demo.mp4" type="video/mp4">
-          </video>
-          <img src="screenshots/alhalah-products.png" alt="">
-
-        </div>
-      </div>
-
-      <div class="project-content">
-
-        <h3>
-          QuickCart Marketplace
-          <span>(E-Commerce System)</span>
-        </h3>
-
-        <p>
-          E-commerce platform concept with product listing,
-          ordering system, and delivery workflow structure.
-        </p>
-
-        <div class="project-tags">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-          <span>E-Commerce</span>
-        </div>
-
-        <div class="project-links">
-  <a href="quickcart-case-study.html">
-    Project Roadmap
-  </a>
-
-  <a href="#">
-    Coming Soon
-  </a>
-</div>
-
-      </div>
-    </div>
-
-  </div>
-
 </section>
-
-<!-- ================= GRAPHIC DESIGN SECTION ================= -->
-
 <section class="graphic-design" id="graphic-design">
-
-  <!-- SECTION HEADER -->
   <div class="section-header">
-
-    <p class="section-tag">
-      Graphic Design
-    </p>
-
-    <h2>
-      Visual Design That Communicates
-    </h2>
-
+    <p class="section-tag">Graphic Design</p>
+    <h2>Visual Design That Communicates</h2>
     <p class="section-description">
-      Beyond websites, I create clean, purposeful visual designs for
-      institutions and brands — from certificates and course materials
-      to social media content and promotional graphics.
+      Beyond websites, I create clean, purposeful visual designs for institutions and brands from certificates and course materials to social media content and promotional graphics.
     </p>
-
   </div>
-
-  <!-- DESIGN CATEGORIES GRID -->
   <div class="services-grid">
-
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-book-open"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-book-open"></i></div>
       <h3>Educational Materials</h3>
-      <p>
-        Course handouts, worksheets, and learning resources designed
-        for clarity and easy reading.
-      </p>
+      <p>Course handouts, worksheets, and learning resources designed for clarity and easy reading.</p>
     </div>
-
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-award"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-award"></i></div>
       <h3>Certificates</h3>
-      <p>
-        Professional certificates of completion, merit, and recognition
-        for schools and institutes.
-      </p>
+      <p>Professional certificates of completion, merit, and recognition for schools and institutes.</p>
     </div>
-
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-file-lines"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-file-lines"></i></div>
       <h3>Flyers</h3>
-      <p>
-        Eye-catching flyers for events, admissions, and announcements
-        that get noticed.
-      </p>
+      <p>Eye-catching flyers for events, admissions, and announcements that get noticed.</p>
     </div>
-
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-hashtag"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-hashtag"></i></div>
       <h3>Social Media Content</h3>
-      <p>
-        On-brand posts, stories, and templates designed to keep your
-        social pages consistent and engaging.
-      </p>
+      <p>On-brand posts, stories, and templates designed to keep your social pages consistent and engaging.</p>
     </div>
-
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-photo-film"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-photo-film"></i></div>
       <h3>Thumbnails</h3>
-      <p>
-        High-click-through thumbnails for videos, courses, and content
-        platforms.
-      </p>
+      <p>High-click-through thumbnails for videos, courses, and content platforms.</p>
     </div>
-
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-palette"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-palette"></i></div>
       <h3>Branding Materials</h3>
-      <p>
-        Logos, brand colors, and identity kits that give a business or
-        institution a consistent look.
-      </p>
+      <p>Logos, brand colors, and identity kits that give a business or institution a consistent look.</p>
     </div>
-
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-bullhorn"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-bullhorn"></i></div>
       <h3>Promotional Designs</h3>
-      <p>
-        Banners, ads, and marketing visuals built to drive attention
-        and conversions.
-      </p>
+      <p>Banners, ads, and marketing visuals built to drive attention and conversions.</p>
     </div>
-
     <div class="service-card">
-      <div class="service-icon">
-        <i class="fa-solid fa-shapes"></i>
-      </div>
+      <div class="service-icon"><i class="fa-solid fa-shapes"></i></div>
       <h3>Other Designs</h3>
-      <p>
-        Custom visual work outside the usual categories — whatever
-        your project calls for.
-      </p>
+      <p>Custom visual work outside the usual categories whatever your project calls for.</p>
     </div>
-
   </div>
-
-  <!-- DESIGN PORTFOLIO GALLERY -->
   <div class="design-gallery">
-
-    <!-- DESIGN 1 -->
     <div class="design-card">
       <div class="design-image">
         <img src="designs/certificate-sample-1.png" alt="Certificate design sample">
         <div class="design-zoom-hint"><i class="fa-solid fa-magnifying-glass"></i></div>
       </div>
-      <div class="design-caption">
-        <h4>Certificate Design</h4>
-        <span>Educational</span>
-      </div>
+      <div class="design-caption"><h4>Certificate Design</h4><span>Educational</span></div>
     </div>
-
-    <!-- DESIGN 2 -->
     <div class="design-card">
       <div class="design-image">
         <img src="designs/flyer-sample-1.png" alt="Flyer design sample">
         <div class="design-zoom-hint"><i class="fa-solid fa-magnifying-glass"></i></div>
       </div>
-      <div class="design-caption">
-        <h4>Event Flyer</h4>
-        <span>Promotional</span>
-      </div>
+      <div class="design-caption"><h4>Event Flyer</h4><span>Promotional</span></div>
     </div>
-
-    <!-- DESIGN 3 -->
     <div class="design-card">
       <div class="design-image">
         <img src="designs/social-post-sample-1.png" alt="Social media post design sample">
         <div class="design-zoom-hint"><i class="fa-solid fa-magnifying-glass"></i></div>
       </div>
-      <div class="design-caption">
-        <h4>Social Media Post</h4>
-        <span>Social Media</span>
-      </div>
+      <div class="design-caption"><h4>Social Media Post</h4><span>Social Media</span></div>
     </div>
-
-    <!-- DESIGN 4 -->
     <div class="design-card">
       <div class="design-image">
         <img src="designs/thumbnail-sample-1.png" alt="Thumbnail design sample">
         <div class="design-zoom-hint"><i class="fa-solid fa-magnifying-glass"></i></div>
       </div>
-      <div class="design-caption">
-        <h4>Video Thumbnail</h4>
-        <span>Thumbnail</span>
-      </div>
+      <div class="design-caption"><h4>Video Thumbnail</h4><span>Thumbnail</span></div>
     </div>
-
-    <!-- DESIGN 5 -->
     <div class="design-card">
       <div class="design-image">
         <img src="designs/branding-sample-1.png" alt="Branding design sample">
         <div class="design-zoom-hint"><i class="fa-solid fa-magnifying-glass"></i></div>
       </div>
-      <div class="design-caption">
-        <h4>Brand Identity</h4>
-        <span>Branding</span>
-      </div>
+      <div class="design-caption"><h4>Brand Identity</h4><span>Branding</span></div>
     </div>
-
-    <!-- DESIGN 6 -->
     <div class="design-card">
       <div class="design-image">
         <img src="designs/educational-material-sample-1.png" alt="Educational material design sample">
         <div class="design-zoom-hint"><i class="fa-solid fa-magnifying-glass"></i></div>
       </div>
-      <div class="design-caption">
-        <h4>Course Material</h4>
-        <span>Educational</span>
-      </div>
+      <div class="design-caption"><h4>Course Material</h4><span>Educational</span></div>
     </div>
-    
-    <!-- DESIGN 7 -->
     <div class="design-card">
       <div class="design-image">
-        <img src="designs/business-sample-1.png" alt="Business oster design sample">
+        <img src="designs/business-sample-1.png" alt="Business poster design sample">
         <div class="design-zoom-hint"><i class="fa-solid fa-magnifying-glass"></i></div>
       </div>
-      <div class="design-caption">
-        <h4>Business Poster</h4>
-        <span>Business</span>
-      </div>
+      <div class="design-caption"><h4>Business Poster</h4><span>Business</span></div>
     </div>
-
-    <!-- DESIGN 8 -->
     <div class="design-card">
       <div class="design-image">
         <img src="designs/poster-sample-1.png" alt="Educational poster design sample">
         <div class="design-zoom-hint"><i class="fa-solid fa-magnifying-glass"></i></div>
       </div>
-      <div class="design-caption">
-        <h4>School Poster</h4>
-        <span>Educational</span>
-      </div>
+      <div class="design-caption"><h4>School Poster</h4><span>Educational</span></div>
     </div>
-
   </div>
-
 </section>
-
-<!-- ================= TESTIMONIALS SECTION ================= -->
 
 <section class="testimonials reveal" id="testimonials">
-
-  <!-- HEADER -->
   <div class="section-header">
-
-    <p class="section-tag">
-      Testimonials
-    </p>
-
-    <h2>
-      What Clients Say
-    </h2>
-
+    <p class="section-tag">Testimonials</p>
+    <h2>What Clients Say</h2>
     <p class="section-description">
-      Feedback from people and projects I’ve worked with.
-      Real results, real experiences, and real impact.
+      Feedback from people and projects I’ve worked with. Real results, real experiences, and real impact.
     </p>
-
   </div>
-
-  <!-- TESTIMONIAL GRID -->
   <div class="services-grid">
-
-    <!-- TESTIMONIAL 1 -->
     <div class="service-card">
-
-      <div class="service-icon">
-        <i class="fa-solid fa-user"></i>
-      </div>
-
-      <h3>School Administrator</h3>
-
-      <p>
-        “The system delivered was exactly what we needed.
-        Student registration and CBT exams now run smoothly and professionally.”
-      </p>
-
+      <div class="service-icon"><i class="fa-solid fa-building-columns"></i></div>
+      <h3>Al-Bayan Arabic Institute Online</h3>
+      <p>“The system Muaz built handles our student registration and CBT exams exactly as we needed smooth, reliable, and easy for our staff to manage.”</p>
     </div>
-
-    <!-- TESTIMONIAL 2 -->
     <div class="service-card">
-
-      <div class="service-icon">
-        <i class="fa-solid fa-briefcase"></i>
-      </div>
-
-      <h3>Business Client</h3>
-
-      <p>
-        “Very clean design and fast delivery. My business now looks
-        professional online and attracts more customers.”
-      </p>
-
+      <div class="service-icon"><i class="fa-solid fa-building-columns"></i></div>
+      <h3>Darul Abrar International Online Institute</h3>
+      <p>“Our institute now has a clean, professional website that reflects who we are. Admissions and communication with parents has become much easier.”</p>
     </div>
-
-    <!-- TESTIMONIAL 3 -->
     <div class="service-card">
-
-      <div class="service-icon">
-        <i class="fa-solid fa-graduation-cap"></i>
-      </div>
-
-      <h3>Student Project</h3>
-
-      <p>
-        “He helped me build a final year project website that impressed my supervisors.
-        Very supportive and detailed.”
-      </p>
-
+      <div class="service-icon"><i class="fa-solid fa-building-columns"></i></div>
+      <h3>Dar Al-Ulum Wal Hikam Institute Online</h3>
+      <p>“From registration to admission letters and payments, everything Muaz built for us works seamlessly. It’s given our institute a much stronger online presence.”</p>
     </div>
-
   </div>
-
 </section>
-
-<!-- ================= CONTACT SECTION ================= -->
 
 <section class="contact reveal" id="contact">
-
-  <!-- HEADER -->
   <div class="section-header">
-
-    <p class="section-tag">
-      Contact
-    </p>
-
-    <h2>
-      Let’s Build Your Website
-    </h2>
-
+    <p class="section-tag">Contact</p>
+    <h2>Let’s Build Your Website</h2>
     <p class="section-description">
-      Have a project idea, business, school system, or online store?
-      Send a message and I’ll respond as soon as possible.
+      Have a project idea, business, school system, or online store? Send a message and I’ll respond as soon as possible.
     </p>
-
   </div>
-
-  <!-- CONTACT BOX -->
   <div class="contact-box">
-
-    <!-- LEFT INFO -->
     <div class="contact-info">
-
       <h3>Get In Touch</h3>
-
-      <p>
-        I’m available for freelance projects, collaborations, and full website development work.
-      </p>
-
+      <p>I’m available for freelance projects, collaborations, and full website development work.</p>
       <div class="contact-links">
-
-        <a href="tel:+2347059728014">
-          <span><i class="fa-solid fa-phone"></i> Call Me</span>
-        </a>
-
-        <a href="https://wa.me/2347059728014" target="_blank">
-          <span><i class="fa-brands fa-whatsapp"></i> WhatsApp</span>
-        </a>
-
-        <a href="mailto:muazsidiq7@gmail.com">
-          <span><i class="fa-solid fa-envelope"></i> Email</span>
-        </a>
-
+        <a href="tel:+2347059728014"><span><i class="fa-solid fa-phone"></i> Call Me</span></a>
+        <a href="https://wa.me/2347059728014" target="_blank"><span><i class="fa-brands fa-whatsapp"></i> WhatsApp</span></a>
+        <a href="mailto:muazsidiq7@gmail.com"><span><i class="fa-solid fa-envelope"></i> Email</span></a>
       </div>
-
     </div>
-
-    <!-- RIGHT FORM -->
     <form class="contact-form">
-
-      <input
-        type="hidden"
-        name="access_key"
-        value="93688bc5-2f63-4e53-b4f5-ea63142f8d36"
-      >
-
-      <input
-        type="hidden"
-        name="subject"
-        value="New Project Inquiry - Muaz Web Studio"
-      >
-
-      <input
-        type="text"
-        name="name"
-        placeholder="Your Name"
-        required
-      >
-
-      <input
-        type="email"
-        name="email"
-        placeholder="Your Email"
-        required
-      >
-
-      <textarea
-        name="message"
-        rows="6"
-        placeholder="Tell me about your project..."
-        required
-      ></textarea>
-
-      <button type="submit">
-        Send Message
-      </button>
-
+      <input type="hidden" name="access_key" value="93688bc5-2f63-4e53-b4f5-ea63142f8d36">
+      <input type="hidden" name="subject" value="New Project Inquiry - Muaz Web Studio">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="6" placeholder="Tell me about your project..." required></textarea>
+      <button type="submit">Send Message</button>
       <p id="form-status"></p>
-
     </form>
-
   </div>
-
 </section>
-
-<!-- ================= DESIGN LIGHTBOX ================= -->
-
 <div class="design-lightbox" id="designLightbox">
-
-  <span class="lightbox-close" id="lightboxClose">
-    <i class="fa-solid fa-xmark"></i>
-  </span>
-
-  <button class="lightbox-nav lightbox-prev" id="lightboxPrev">
-    <i class="fa-solid fa-chevron-left"></i>
-  </button>
-
+  <span class="lightbox-close" id="lightboxClose"><i class="fa-solid fa-xmark"></i></span>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev"><i class="fa-solid fa-chevron-left"></i></button>
   <div class="lightbox-content">
     <img src="" alt="" id="lightboxImage">
     <div class="lightbox-caption">
@@ -1160,31 +513,178 @@ I’m Muaz, a web designer and developer focused on creating clean, responsive, 
       <span id="lightboxTag"></span>
     </div>
   </div>
-
-  <button class="lightbox-nav lightbox-next" id="lightboxNext">
-    <i class="fa-solid fa-chevron-right"></i>
-  </button>
-
+  <button class="lightbox-nav lightbox-next" id="lightboxNext"><i class="fa-solid fa-chevron-right"></i></button>
 </div>
 
-<button id="scrollTopBtn">
-  <i class="fa-solid fa-arrow-up"></i>
-</button>
-
-<!-- ================= FOOTER ================= -->
+<button id="scrollTopBtn"><i class="fa-solid fa-arrow-up"></i></button>
 
 <footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Muaz Web Studio Logo">
+        <span><b class="brand-name">Muaz</b> Web Studio</span>
+      </a>
+      <p>Building clean, modern websites and digital solutions for businesses, schools, and personal brands.</p>
+    </div>
 
-  <p>
-  © 2026 – <span id="year"></span> Muaz Web Studio. All rights reserved.
-</p>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
 
-  <p style="margin-top:8px; font-size:0.85rem; opacity:0.7;">
-    Designed & built with passion for modern web experiences.
-  </p>
+    <div class="footer-contact">
+      <h4>Get In Touch</h4>
+      <a href="tel:+2347059728014"><i class="fa-solid fa-phone"></i> +234 705 972 8014</a>
+      <a href="https://wa.me/2347059728014" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+      <a href="mailto:muazsidiq7@gmail.com"><i class="fa-solid fa-envelope"></i> muazsidiq7@gmail.com</a>
+    </div>
+  </div>
 
+  <div class="footer-stack">
+    <span>Built with</span>
+    <span class="stack-tag">HTML</span>
+    <span class="stack-tag">CSS</span>
+    <span class="stack-tag">JavaScript</span>
+    <span class="stack-tag">Supabase</span>
+    <span class="stack-tag">Netlify</span>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 – <span id="year"></span> Muaz Web Studio. All rights reserved.</p>
+  </div>
 </footer>
 
-<script src="script.js?v=3"></script>
+<script>
+/* ========== MATRIX RAIN ========== */
+const matrixCanvas = document.getElementById('matrixCanvas');
+const matrixCtx = matrixCanvas.getContext('2d');
+let matrixW, matrixH;
+
+function resizeMatrix() {
+  matrixW = matrixCanvas.width = window.innerWidth;
+  matrixH = matrixCanvas.height = window.innerHeight;
+}
+resizeMatrix();
+
+const matrixChars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+const matrixFontSize = 14;
+let matrixColumns = Math.floor(matrixW / matrixFontSize);
+const matrixDrops = Array(matrixColumns).fill(1).map(() => Math.random() * -100);
+
+function drawMatrix() {
+  matrixCtx.fillStyle = 'rgba(10, 10, 15, 0.10)';
+  matrixCtx.fillRect(0, 0, matrixW, matrixH);
+  matrixCtx.fillStyle = '#3b82f6';
+  matrixCtx.font = matrixFontSize + 'px monospace';
+  for (let i = 0; i < matrixDrops.length; i++) {
+    const char = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+    matrixCtx.fillText(char, i * matrixFontSize, matrixDrops[i] * matrixFontSize);
+    if (matrixDrops[i] * matrixFontSize > matrixH && Math.random() > 0.975) matrixDrops[i] = 0;
+    matrixDrops[i]++;
+  }
+}
+
+/* The matrix rain is only ever visible behind the hero section (every
+   section after it has an opaque background painted on top), so there's
+   no reason to keep redrawing the full screen once it's scrolled out of
+   view — or while the browser tab isn't even visible. This pauses the
+   loop in both cases and picks back up automatically when relevant. */
+let matrixHeroVisible = true;
+let matrixPageVisible = !document.hidden;
+let matrixIntervalId = null;
+
+function matrixShouldRun() {
+  return matrixHeroVisible && matrixPageVisible;
+}
+
+function startMatrix() {
+  if (matrixIntervalId === null) {
+    matrixIntervalId = setInterval(drawMatrix, 65);
+  }
+}
+
+function stopMatrix() {
+  if (matrixIntervalId !== null) {
+    clearInterval(matrixIntervalId);
+    matrixIntervalId = null;
+  }
+}
+
+function syncMatrixState() {
+  if (matrixShouldRun()) {
+    startMatrix();
+  } else {
+    stopMatrix();
+  }
+}
+
+const heroSectionEl = document.getElementById('hero');
+if (heroSectionEl) {
+  const matrixHeroObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      matrixHeroVisible = entry.isIntersecting;
+    });
+    syncMatrixState();
+  }, { threshold: 0 });
+  matrixHeroObserver.observe(heroSectionEl);
+}
+
+document.addEventListener('visibilitychange', () => {
+  matrixPageVisible = !document.hidden;
+  syncMatrixState();
+});
+
+syncMatrixState();
+
+window.addEventListener('resize', () => {
+  resizeMatrix();
+  matrixColumns = Math.floor(matrixCanvas.width / matrixFontSize);
+  matrixDrops.length = 0;
+  for (let i = 0; i < matrixColumns; i++) matrixDrops[i] = Math.random() * -100;
+});
+
+/* ========== LIVE CODE TYPING ========== */
+const codeLines = [
+  '<!DOCTYPE html>',
+  '<html lang="en">',
+  '  <head>',
+  '    <title>Muaz Web Studio</title>',
+  '    <link rel="stylesheet" href="style.css">',
+  '  <\/head>',
+  '  <body>',
+  '    <h1>Modern Websites</h1>',
+  '    <p>Built for Growth</p>',
+  '  <\/body>',
+  '<\/html>'
+];
+let lineIdx = 0, charIdx = 0;
+const liveCode = document.getElementById('live-code');
+
+function typeCode() {
+  if (lineIdx >= codeLines.length) {
+    setTimeout(() => { lineIdx = 0; charIdx = 0; liveCode.textContent = ''; typeCode(); }, 4000);
+    return;
+  }
+  const line = codeLines[lineIdx];
+  if (charIdx < line.length) {
+    liveCode.textContent += line[charIdx];
+    charIdx++;
+    setTimeout(typeCode, 30 + Math.random() * 50);
+  } else {
+    liveCode.textContent += '\n';
+    lineIdx++;
+    charIdx = 0;
+    setTimeout(typeCode, 150);
+  }
+}
+setTimeout(typeCode, 1200);
+</script>
+
+<script src="script.js?v=5"></script>
 </body>
 </html>
