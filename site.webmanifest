@@ -1,6 +1,10 @@
 {
   "name": "Muaz Web Studio",
   "short_name": "Muaz WS",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "theme_color": "#0B1B23",
+  "background_color": "#0B1B23",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -12,8 +16,5 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ],
-  "theme_color": "#0B1B23",
-  "background_color": "#0B1B23",
-  "display": "standalone"
+  ]
 }

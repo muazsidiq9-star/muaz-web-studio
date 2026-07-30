@@ -471,28 +471,20 @@ header{
 }
 
 /* =========================
-   DESKTOP HERO — FIT WITHIN 100VH
-   (keeps everything from the top down to the
-   "WhatsApp Me" button inside one screen, and
-   scales gracefully on shorter laptop screens
-   instead of hard-cutting content off)
+   DESKTOP HERO — SCALES GRACEFULLY ON SHORTER SCREENS
+   (uses clamp() to keep things comfortably compact on
+   shorter laptop viewports, without ever hard-clipping
+   content — height adapts to fit everything instead of
+   cutting off whatever doesn't fit in exactly 100vh)
 ========================= */
 @media (min-width: 993px){
 
   .hero{
-    height: 100vh;
-    height: 100dvh;
-    max-height: 100vh;
-    max-height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
     padding-top: clamp(90px, 11vh, 140px);
     padding-bottom: clamp(20px, 3vh, 40px);
     gap: clamp(30px, 5vw, 60px);
-    overflow: hidden;
-  }
-
-  .hero-text{
-    max-height: 100%;
-    overflow: hidden;
   }
 
   .hero h1{
@@ -2850,14 +2842,14 @@ section,
 .pulse-dot {
   width: 8px;
   height: 8px;
-  background: rgb(1, 190, 17);
+  background: rgb(1, 196, 1);
   border-radius: 50%;
   animation: pulse 2s ease-in-out infinite;
 }
 
 @keyframes pulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 10px var(--neon-green); }
-  50% { opacity: 0.35; box-shadow: 0 0 25px var(--neon-green); }
+  0%, 100% { opacity: 1; box-shadow: 0 0 10px rgb(1, 196, 1); }
+  50% { opacity: 0.35; box-shadow: 0 0 25px rgb(1, 196, 1); }
 }
 
 /* Glitch text effect */
@@ -2926,7 +2918,7 @@ section,
 }
 
 .hero-techy .scroll-hint {
-  color: var(--dark-color);
+  color: rgba(255,255,255,0.4);
 }
 
 /* Neon buttons */
@@ -3224,7 +3216,7 @@ section,
   .scroll-hint {
     bottom: 12px !important;
     font-size: 11px !important;
-    opacity: 0.9 !important;
+    opacity: 0.4 !important;
     z-index: 20 !important;
   }
 }
@@ -3304,7 +3296,8 @@ body:not(.dark) .system-badge {
 }
 
 body:not(.dark) .pulse-dot {
-  background: rgb(1, 190, 17);
+  background: rgb(1, 233, 1);
+  box-shadow: 0 0 10px rgb(1, 233, 1);
 }
 
 /* Hero tag pill */
