@@ -3213,6 +3213,14 @@ section,
     padding: 16px;
   }
 
+  .splash-content h1 {
+    font-size: 1.2rem !important;
+  }
+
+  .splash-content p {
+    font-size: 0.5rem !important;
+  }
+
   .scroll-hint {
     bottom: 12px !important;
     font-size: 11px !important;

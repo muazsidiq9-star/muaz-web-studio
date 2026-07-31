@@ -689,6 +689,16 @@ function typeCode() {
 setTimeout(typeCode, 1200);
 </script>
 
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then(reg => console.log('PWA Service Worker registered successfully!'))
+        .catch(err => console.log('Registration failed: ', err));
+    });
+  }
+</script>
+
 <script src="script.js?v=7"></script>
 </body>
 </html>
