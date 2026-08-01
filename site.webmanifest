@@ -1,7 +1,7 @@
 {
   "name": "Muaz Web Studio",
   "short_name": "Muaz WS",
-  "description": "Design • Development • Digital Craft",
+  "description": "Modern Website & Standout Visual Built for Growth",
   "id": "/",
   "start_url": "/index.html",
   "scope": "/",
@@ -20,7 +20,7 @@
       "src": "/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "markable"
     }
   ]
 }
