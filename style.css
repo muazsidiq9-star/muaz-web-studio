@@ -3968,3 +3968,17 @@ body.dark .service-premium-card{background:rgba(15,23,42,.58);border-color:rgba(
   .case-hub-card,.case-hub-card-media img,.case-study-premium .case-hero-visual img{transition:none}
   .case-hub-card:hover,.case-hub-card:hover .case-hub-card-media img{transform:none}
 }
+
+
+/* Founder context panels for detailed project case studies */
+.case-founder{max-width:1120px;margin:0 auto;padding-top:52px;padding-bottom:62px}
+.case-founder>.section-tag{margin-bottom:18px;color:var(--primary-color);font:600 .68rem 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.case-founder-layout{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);gap:clamp(24px,4vw,48px);align-items:center;padding:clamp(20px,3vw,34px);border:1px solid rgba(148,163,184,.2);border-radius:20px;background:var(--light-bg);box-shadow:0 18px 45px rgba(0,0,0,.07)}
+.case-founder-portrait{display:block;width:100%;max-height:390px;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:14px;background:#dbe3ec}
+.case-founder-copy{min-width:0}
+.case-founder-role{display:inline-block;margin-bottom:10px;color:var(--primary-color);font:600 .65rem 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.case-founder-copy h2{margin:0 0 14px;font-size:clamp(1.65rem,3vw,2.25rem);line-height:1.2}
+.case-founder-copy p{color:var(--text-color);font-size:.93rem;line-height:1.85}
+.case-founder-link{display:inline-flex;align-items:center;gap:9px;margin-top:8px;color:var(--primary-color);font-size:.86rem;font-weight:700}
+.case-founder-link i{font-size:.75rem}
+@media(max-width:700px){.case-founder{padding:42px 20px}.case-founder-layout{grid-template-columns:1fr;gap:20px;padding:18px}.case-founder-portrait{max-width:320px;max-height:360px;aspect-ratio:4/4.5;margin:0 auto}.case-founder-copy h2{font-size:1.7rem}}
