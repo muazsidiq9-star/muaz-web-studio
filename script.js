@@ -59,78 +59,52 @@ if (themeToggle) {
 }
 
 // =========================
-// WEB3FORMS CONTACT FORM
+// WEB3FORMS PROJECT ENQUIRY
 // =========================
 
 const contactForm = document.querySelector(".contact-form");
 const status = document.getElementById("form-status");
 
-if (contactForm) {
+if (contactForm && status) {
+  contactForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
 
-  contactForm.addEventListener("submit", async function (e) {
+    const button = this.querySelector('button[type="submit"]');
+    if (!button) return;
 
-    e.preventDefault();
-
-    const button = this.querySelector("button");
     const originalText = button.innerHTML;
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+    button.innerHTML = '<span>Sending enquiry...</span>';
 
-button.innerHTML = "Sending...";
-button.disabled = true;
-
-status.textContent = "";
+    status.textContent = "";
+    status.classList.remove("is-success", "is-error");
 
     try {
-
-      const formData = new FormData(this);
-
-      const response = await fetch(
-        "https://api.web3forms.com/submit",
-        {
-          method: "POST",
-          body: formData
-        }
-      );
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: new FormData(this)
+      });
 
       const result = await response.json();
 
-if (result.success) {
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "The message could not be sent.");
+      }
 
-  status.style.color = "green";
-  status.textContent = "✅ Message sent successfully!";
-
-  button.innerHTML = "Message Sent ✓";
-
-  this.reset();
-
-}
-
-else {
-
-  status.style.color = "red";
-  status.textContent = "❌ Failed to send message.";
-
-  button.innerHTML = "Failed";
-
-}
-
+      status.textContent = "Thank you. Your project enquiry has been sent successfully. I’ll be in touch as soon as I can.";
+      status.classList.add("is-success");
+      this.reset();
     } catch (error) {
-
-  console.error(error);
-
-  status.style.color = "red";
-  status.textContent = "❌ Network error. Please try again.";
-
-  button.innerHTML = "Failed";
-
-}
-
-    setTimeout(() => {
+      console.error("Project enquiry submission failed:", error);
+      status.textContent = "Sorry, your message could not be sent. Please try again or contact me directly by WhatsApp or email.";
+      status.classList.add("is-error");
+    } finally {
       button.innerHTML = originalText;
       button.disabled = false;
-    }, 2000);
-
+      button.removeAttribute("aria-busy");
+    }
   });
-
 }
 
 // =========================
