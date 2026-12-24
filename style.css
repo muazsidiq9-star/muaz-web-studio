@@ -471,10 +471,10 @@ header{
 }
 
 /* =========================
-   DESKTOP HERO — SCALES GRACEFULLY ON SHORTER SCREENS
+   DESKTOP HERO, SCALES GRACEFULLY ON SHORTER SCREENS
    (uses clamp() to keep things comfortably compact on
    shorter laptop viewports, without ever hard-clipping
-   content — height adapts to fit everything instead of
+   content, height adapts to fit everything instead of
    cutting off whatever doesn't fit in exactly 100vh)
 ========================= */
 @media (min-width: 993px){
@@ -533,7 +533,7 @@ header{
   justify-content: center;
 }
 
-/* Profile photo frame — replaces the old placeholder icon card */
+/* Profile photo frame, replaces the old placeholder icon card */
 .about-photo-frame{
   position: relative;
   width: 100%;
@@ -1822,7 +1822,7 @@ header{
   transform: translateY(-2px);
 }
 
-/* Featured card — no scale on mobile */
+/* Featured card, no scale on mobile */
 .pricing-card.featured {
   border: 2px solid var(--primary-color);
   transform: none;
@@ -1929,7 +1929,7 @@ header{
   flex-direction: column;
 }
 
-/* Mobile — already handled by services-grid responsive rules */
+/* Mobile, already handled by services-grid responsive rules */
 @media (max-width: 768px) {
   .price-tag {
     font-size: 1.2rem;
@@ -2309,7 +2309,7 @@ header{
   }
 }
 
-/* CTA — use hardcoded dark so it never breaks in dark mode */
+/* CTA, use hardcoded dark so it never breaks in dark mode */
 .case-cta {
   text-align: center;
   padding: 100px 8%;
@@ -2373,7 +2373,7 @@ video{
 
 }
 /* ============================================================
-   ICON RENDERING SAFETY — ensures FA icons always show
+   ICON RENDERING SAFETY, ensures FA icons always show
 ============================================================ */
 
 /* All Font Awesome icons site-wide */
@@ -2552,7 +2552,7 @@ section,
 }
 
 /* ============================================================
-   DESIGN GALLERY — CLICK TO PREVIEW
+   DESIGN GALLERY, CLICK TO PREVIEW
 ============================================================ */
 
 .design-image{
@@ -2712,7 +2712,7 @@ section,
   background: rgba(255,255,255,0.25);
 }
 
-/* Single-image mode (e.g. the About photo) — no prev/next to cycle through */
+/* Single-image mode (e.g. the About photo), no prev/next to cycle through */
 .design-lightbox.single-image .lightbox-nav{
   display: none;
 }
@@ -2758,11 +2758,11 @@ section,
 }
 
 /* ============================================================
-   TECHY UPGRADES — Muaz Web Studio v6
+   TECHY UPGRADES, Muaz Web Studio v6
    Hero simplified to one signature move: the live-typing terminal
    card, over an ambient matrix-rain background. Video layer, grid,
    floating orbs, and corner brackets were removed as competing
-   decoration — see conversation for reasoning.
+   decoration, see conversation for reasoning.
 ============================================================ */
 
 /* ---------- Neon Color Variables ---------- */
@@ -3140,7 +3140,7 @@ section,
 
 
 /* ============================================================
-   HERO MOBILE FIXES — prevent content cutoff
+   HERO MOBILE FIXES, prevent content cutoff
 ============================================================ */
 
 @media (max-width: 768px) {
@@ -3246,7 +3246,7 @@ section,
 
 
 /* ============================================================
-   CODE CARD HEADER FIX — prevent title cutoff on mobile
+   CODE CARD HEADER FIX, prevent title cutoff on mobile
 ============================================================ */
 
 .code-card.terminal-style .code-header {
@@ -3284,7 +3284,7 @@ section,
 }
 
 /* ============================================================
-   HERO LIGHT-MODE RESPONSE — Muaz Web Studio v5
+   HERO LIGHT-MODE RESPONSE, Muaz Web Studio v5
    The techy hero (matrix rain, neon grid, terminal card) was
    previously hardcoded dark with !important. This section makes
    it flip to a light "techy" look when the theme toggle is off,
@@ -3357,7 +3357,7 @@ body:not(.dark) .hero-techy .secondary-btn:hover {
   border-color: rgba(37, 99, 235, 0.4);
 }
 
-/* Terminal code card — light IDE look instead of forced dark */
+/* Terminal code card, light IDE look instead of forced dark */
 body:not(.dark) .code-card.terminal-style {
   background: rgba(255,255,255,0.92);
   border: 1px solid rgba(37, 99, 235, 0.15);
@@ -3377,7 +3377,7 @@ body:not(.dark) .code-card.terminal-style .cursor {
   color: var(--primary-color);
 }
 
-/* Matrix rain + scanlines — dim to a subtle texture instead of a
+/* Matrix rain + scanlines, dim to a subtle texture instead of a
    dark smear over a light background */
 body:not(.dark) #matrixCanvas {
   opacity: 0.05;
@@ -3389,7 +3389,7 @@ body:not(.dark) .scanlines {
 }
 
 /* ============================================================
-   PERFORMANCE — reduce compositing cost on smaller/lower-power
+   PERFORMANCE, reduce compositing cost on smaller/lower-power
    devices (fixed header blur is one of the more expensive effects
    to keep recalculating during scroll)
 ============================================================ */
@@ -3410,7 +3410,7 @@ body:not(.dark) .scanlines {
 }
 
 /* ============================================================
-   PHASE 1 — REFINED HOMEPAGE HERO & CAPABILITY RIBBON
+   PHASE 1, REFINED HOMEPAGE HERO & CAPABILITY RIBBON
    Keeps the existing dark, technology-inspired studio identity.
 ============================================================ */
 .hero-premium {
@@ -3675,7 +3675,7 @@ body:not(.dark) .scanlines {
 
 
 /* =========================================================
-   PHASE 2 — ABOUT, EXPERTISE & SERVICES
+   PHASE 2, ABOUT, EXPERTISE & SERVICES
 ========================================================= */
 .about-premium{
   position:relative;
@@ -3800,4 +3800,51 @@ body.dark .service-premium-card{background:rgba(15,23,42,.58);border-color:rgba(
 @media(prefers-reduced-motion:reduce){
   .service-premium-card{transition:none}
   .service-premium-card:hover{transform:none}
+}
+
+
+/* POLISH: profile badge and hero specialties alignment */
+.about-premium .about-photo-badge{
+  left:12px;
+  right:12px;
+  bottom:16px;
+  width:auto;
+  max-width:none;
+  transform:none;
+  justify-content:center;
+  text-align:center;
+  white-space:normal;
+  line-height:1.4;
+  padding:10px 14px;
+  font-size:clamp(.68rem,1.5vw,.8rem);
+}
+.hero-premium .hero-specialties{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  justify-items:start;
+  gap:9px;
+  width:fit-content;
+  max-width:100%;
+}
+.hero-premium .hero-specialties span{
+  display:flex;
+  align-items:center;
+  min-height:36px;
+  max-width:100%;
+  padding:8px 13px;
+  border:1px solid rgba(105,220,185,.16);
+  border-radius:9px;
+  background:rgba(255,255,255,.035);
+  line-height:1.4;
+}
+@media(max-width:480px){
+  .about-premium .about-photo-badge{
+    left:10px;
+    right:10px;
+    bottom:10px;
+    padding:8px 10px;
+    font-size:.68rem;
+  }
+  .hero-premium .hero-specialties{width:100%}
+  .hero-premium .hero-specialties span{width:100%}
 }
