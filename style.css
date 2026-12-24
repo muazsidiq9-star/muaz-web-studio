@@ -1069,7 +1069,8 @@ header{
   height: 100%;
 }
 
-.contact-form input,
+ .contact-form input,
+.contact-form select,
 .contact-form textarea{
   width: 100%;
 
@@ -1090,7 +1091,8 @@ header{
   background: var(--white-color);
 }
 
-.contact-form input:focus,
+ .contact-form input:focus,
+.contact-form select:focus,
 .contact-form textarea:focus{
   border-color: var(--primary-color);
   box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
@@ -3982,3 +3984,40 @@ body.dark .service-premium-card{background:rgba(15,23,42,.58);border-color:rgba(
 .case-founder-link{display:inline-flex;align-items:center;gap:9px;margin-top:8px;color:var(--primary-color);font-size:.86rem;font-weight:700}
 .case-founder-link i{font-size:.75rem}
 @media(max-width:700px){.case-founder{padding:42px 20px}.case-founder-layout{grid-template-columns:1fr;gap:20px;padding:18px}.case-founder-portrait{max-width:320px;max-height:360px;aspect-ratio:4/4.5;margin:0 auto}.case-founder-copy h2{font-size:1.7rem}}
+
+
+/* Phase 5: Project enquiry experience */
+.contact-premium .section-header{max-width:780px;margin-inline:auto}
+.contact-premium .contact-box{gap:clamp(30px,5vw,68px);align-items:start}
+.contact-eyebrow{display:inline-block;margin-bottom:14px;color:var(--primary-color);font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.contact-premium .contact-info h3{max-width:470px;font-size:clamp(1.8rem,3.5vw,2.6rem);line-height:1.2}
+.contact-premium .contact-info>p{max-width:500px}
+.contact-premium .contact-links a{gap:18px;justify-content:space-between}
+.contact-premium .contact-links a>span{display:grid;grid-template-columns:24px auto;align-items:center;column-gap:10px;row-gap:3px}
+.contact-premium .contact-links a>span>i{grid-row:span 2}
+.contact-premium .contact-links a small{grid-column:2;color:var(--text-color);font-size:.76rem;font-weight:400}
+.contact-premium .contact-links a>i{font-size:.75rem;opacity:.65}
+.contact-response-note{display:flex;align-items:center;gap:10px;margin-top:24px!important;font-size:.82rem}
+.contact-response-note i{color:var(--primary-color)}
+.contact-form-heading{margin-bottom:4px}
+.contact-form-heading h3{margin:0 0 6px;font-size:1.2rem}
+.contact-form-heading p{margin:0;color:var(--text-color);font-size:.78rem}
+.contact-field{display:flex;flex-direction:column;gap:8px}
+.contact-field label{font-size:.84rem;font-weight:600;color:var(--dark-color)}
+.contact-field label span{color:var(--primary-color)}
+.contact-field label small{margin-left:6px;color:var(--text-color);font-size:.72rem;font-weight:400}
+.contact-form input,
+.contact-form select,
+.contact-form textarea{font-size:.9rem;min-height:48px}
+.contact-form select{width:100%;padding:13px 16px;border:1px solid rgba(0,0,0,.08);border-radius:12px;background:var(--white-color);color:var(--dark-color);font-family:'Inter',sans-serif;outline:none;transition:.3s ease}
+.contact-form textarea{resize:vertical;min-height:140px}
+.contact-form button{display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px}
+.contact-form button i{transition:transform .2s ease}
+.contact-form button:hover i{transform:translateX(4px)}
+#form-status{min-height:1.4em;margin:0;font-size:.86rem}
+#form-status.is-success{color:#16834a}
+#form-status.is-error{color:#c0392b}
+@media(max-width:768px){
+  .contact-premium .contact-box{grid-template-columns:1fr;gap:32px}
+  .contact-form{padding:clamp(20px,5vw,30px)}
+}

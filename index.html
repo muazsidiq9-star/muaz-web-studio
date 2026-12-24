@@ -499,32 +499,70 @@
   </div>
 </section>
 
-<section class="contact reveal" id="contact">
+<section class="contact contact-premium reveal" id="contact">
   <div class="section-header">
-    <p class="section-tag">Contact</p>
-    <h2>Let’s Build Your Website</h2>
+    <p class="section-tag">Start a Conversation</p>
+    <h2>Let’s Build Something That Matters</h2>
     <p class="section-description">
-      Have a project idea, business, school system, or online store? Send a message and I’ll respond as soon as possible.
+      Have a website, learning platform, online store, or digital idea in mind? Share a few details and let’s explore how to bring it to life.
     </p>
   </div>
   <div class="contact-box">
     <div class="contact-info">
-      <h3>Get In Touch</h3>
-      <p>I’m available for freelance projects, collaborations, and full website development work.</p>
+      <span class="contact-eyebrow">Have a project in mind?</span>
+      <h3>Let's talk about what you want to build.</h3>
+      <p>Every good project starts with a clear conversation. Tell me what you need, what you want to achieve, and where you would like to begin. There is no commitment at this stage.</p>
       <div class="contact-links">
-        <a href="tel:+2347059728014"><span><i class="fa-solid fa-phone"></i> Call Me</span></a>
-        <a href="https://wa.me/2347059728014" target="_blank"><span><i class="fa-brands fa-whatsapp"></i> WhatsApp</span></a>
-        <a href="mailto:muazsidiq7@gmail.com"><span><i class="fa-solid fa-envelope"></i> Email</span></a>
+        <a href="https://wa.me/2347059728014" target="_blank" rel="noopener"><span><i class="fa-brands fa-whatsapp"></i> WhatsApp <small>For a quick conversation</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        <a href="mailto:muazsidiq7@gmail.com"><span><i class="fa-solid fa-envelope"></i> Email <small>muazsidiq7@gmail.com</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        <a href="tel:+2347059728014"><span><i class="fa-solid fa-phone"></i> Phone <small>+234 705 972 8014</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
       </div>
+      <p class="contact-response-note"><i class="fa-regular fa-clock" aria-hidden="true"></i> I’ll review your message and get back to you as soon as I can.</p>
     </div>
-    <form class="contact-form">
+    <form class="contact-form" aria-label="Project enquiry form">
+      <div class="contact-form-heading">
+        <h3>Tell me about your project</h3>
+        <p>Fields marked with * are required.</p>
+      </div>
       <input type="hidden" name="access_key" value="93688bc5-2f63-4e53-b4f5-ea63142f8d36">
       <input type="hidden" name="subject" value="New Project Inquiry - Muaz Web Studio">
-      <input type="text" name="name" placeholder="Your Name" required>
-      <input type="email" name="email" placeholder="Your Email" required>
-      <textarea name="message" rows="6" placeholder="Tell me about your project..." required></textarea>
-      <button type="submit">Send Message</button>
-      <p id="form-status"></p>
+      <div class="contact-field">
+        <label for="contact-name">Your name <span>*</span></label>
+        <input id="contact-name" type="text" name="name" placeholder="Enter your name" autocomplete="name" required>
+      </div>
+      <div class="contact-field">
+        <label for="contact-email">Email address <span>*</span></label>
+        <input id="contact-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      </div>
+      <div class="contact-field">
+        <label for="contact-project-type">What do you need? <span>*</span></label>
+        <select id="contact-project-type" name="project_type" required>
+          <option value="" selected disabled>Select a project type</option>
+          <option>Business or brand website</option>
+          <option>Educational platform</option>
+          <option>E-commerce or ordering system</option>
+          <option>Custom web application</option>
+          <option>Landing page</option>
+          <option>Graphic or digital design</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="contact-field">
+        <label for="contact-timeline">When would you like to start? <small>Optional</small></label>
+        <select id="contact-timeline" name="timeline">
+          <option value="" selected>Not sure yet</option>
+          <option>As soon as possible</option>
+          <option>Within a month</option>
+          <option>In 1 to 3 months</option>
+          <option>Just exploring for now</option>
+        </select>
+      </div>
+      <div class="contact-field">
+        <label for="contact-message">Tell me about your idea <span>*</span></label>
+        <textarea id="contact-message" name="message" rows="5" placeholder="What are you hoping to build? What should it help you achieve?" required></textarea>
+      </div>
+      <button type="submit"><span>Send Project Enquiry</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      <p id="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
