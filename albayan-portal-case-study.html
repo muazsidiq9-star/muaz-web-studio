@@ -1,322 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="google" content="notranslate">
-  <meta name="theme-color" content="#1C2733">
-  <title>Al-Bayan Portal Case Study | Muaz Web Studio</title>
-  <meta name="description" content="How Muaz Web Studio built the Al-Bayan Arabic Institute Portal, a complete LMS-style system with student dashboards, CBT exams, admissions, and admin tools, powered by Supabase.">
-  <link rel="canonical" href="https://muazwebstudio.netlify.app/albayan-portal-case-study.html">
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://muazwebstudio.netlify.app/albayan-portal-case-study.html">
-  <meta property="og:title" content="Al-Bayan Portal Case Study | Muaz Web Studio">
-  <meta property="og:description" content="A complete LMS-style educational system for an Arabic institute, student management, CBT exams, admissions, and academic dashboards.">
-  <meta property="og:image" content="https://muazwebstudio.netlify.app/screenshots/albayan.jpg">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Al-Bayan Portal Case Study | Muaz Web Studio">
-  <meta name="twitter:description" content="A complete LMS-style educational system for an Arabic institute, student management, CBT exams, admissions, and academic dashboards.">
-  <meta name="twitter:image" content="https://muazwebstudio.netlify.app/screenshots/albayan.jpg">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-  <link rel="icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
-
-  <link rel="stylesheet" href="style.css?v=11">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#1C2733">
+<title>Al-Bayan Institute Website Case Study | Muaz Web Studio</title>
+<meta name="description" content="A connected institute website and student learning platform designed and developed for Al-Bayan Arabic Institute, including course discovery, registration, assessments, student access, and academic administration.">
+<link rel="canonical" href="https://muazwebstudio.netlify.app/albayan-portal-case-study.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://muazwebstudio.netlify.app/albayan-portal-case-study.html">
+<meta property="og:title" content="Al-Bayan Institute Website Case Study | Muaz Web Studio">
+<meta property="og:description" content="How a public institute website and connected student platform were designed and developed for Al-Bayan Arabic Institute.">
+<meta property="og:image" content="https://muazwebstudio.netlify.app/screenshots/albayan.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Al-Bayan Institute Website | Muaz Web Studio">
+<meta name="twitter:description" content="A connected institute website and student learning platform for Al-Bayan Arabic Institute.">
+<meta name="twitter:image" content="https://muazwebstudio.netlify.app/screenshots/albayan.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
-
-<body>
-
-  <div id="progress-bar"></div>
-
-  <!-- ================= NAVBAR ================= -->
-  <header>
-    <nav class="navbar">
-
-      <a href="index.html" class="logo">
-        <img src="images/logo.png" alt="Muaz Web Studio Logo">
-        <span><b class="brand-name">Muaz</b> Web Studio</span>
-      </a>
-
-      <ul class="nav-links" id="navLinks">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="case-studies.html" class="active">Case Studies</a></li>
-        <li><a href="index.html#graphic-design">Graphic Design</a></li>
-        <li><a href="pricing.html">Pricing</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <div class="theme-toggle" id="themeToggle">
-          <i class="fa-solid fa-moon"></i>
-        </div>
-        <div class="hamburger" id="hamburger">
-          <i class="fa-solid fa-bars"></i>
-        </div>
-      </div>
-
-    </nav>
-  </header>
-
-  <!-- ================= HERO ================= -->
-  <section class="case-hero reveal">
-
-    <div class="case-hero-content">
-
-      <p class="section-tag">Case Study</p>
-
-      <h1>Al-Bayan Arabic Institute Portal</h1>
-
-      <p>
-        A complete LMS-style educational system designed for an Arabic institute,
-        featuring student management, CBT exams, admissions, and academic dashboards.
-      </p>
-
-      <div class="case-tags">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-        <span>Supabase</span>
-        <span>LMS</span>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- ================= PROJECT STATISTICS ================= -->
-  <section class="case-stats reveal">
-
-    <div class="stat-box">
-      <h3>8+</h3>
-      <p>Core Modules</p>
-    </div>
-
-    <div class="stat-box">
-      <h3>LMS</h3>
-      <p>Learning System</p>
-    </div>
-
-    <div class="stat-box">
-      <h3>CBT</h3>
-      <p>Exam Engine</p>
-    </div>
-
-    <div class="stat-box">
-      <h3>Admin</h3>
-      <p>Control Dashboard</p>
-    </div>
-
-  </section>
-
-  <!-- ================= OVERVIEW ================= -->
-  <section class="case-section reveal">
-
-    <h2>Project Overview</h2>
-
-    <p>
-      Al-Bayan Portal is a full educational management system built for an Arabic institute
-      to digitize learning, exams, admissions, and student tracking in one platform.
-    </p>
-
-    <p>
-      It improves traditional classroom management by introducing structured digital workflows
-      for both students and administrators.
-    </p>
-
-  </section>
-
-  <!-- ================= CHALLENGE ================= -->
-  <section class="case-section reveal">
-
-    <h2>The Challenge</h2>
-
-    <ul>
-      <li>No centralized academic management system</li>
-      <li>Manual exam marking and tracking</li>
-      <li>Lack of structured student dashboards</li>
-      <li>No digital admission workflow</li>
-    </ul>
-
-  </section>
-
-  <!-- ================= SOLUTION ================= -->
-  <section class="case-section reveal">
-
-    <h2>Our Approach</h2>
-
-    <ul>
-      <li>Full LMS architecture design</li>
-      <li>Role-based student and admin system</li>
-      <li>CBT exam engine with scoring logic</li>
-      <li>Automated admission processing system</li>
-    </ul>
-
-  </section>
-
-  <!-- ================= FEATURES ================= -->
-  <section class="case-section reveal">
-
-    <h2>Key Features</h2>
-
-    <div class="case-grid">
-
-      <div class="case-card">
-        <i class="fa-solid fa-user-graduate"></i>
-        <h3>Student LMS Dashboard</h3>
-        <p>Tracks student progress, courses, and academic activities.</p>
-      </div>
-
-      <div class="case-card">
-        <i class="fa-solid fa-file-pen"></i>
-        <h3>CBT Exam System</h3>
-        <p>Automated exams with instant grading and results.</p>
-      </div>
-
-      <div class="case-card">
-        <i class="fa-solid fa-building-columns"></i>
-        <h3>Institute Management</h3>
-        <p>Admin tools for managing students, courses, and data.</p>
-      </div>
-
-      <div class="case-card">
-        <i class="fa-solid fa-envelope"></i>
-        <h3>Admission System</h3>
-        <p>Digital application and approval workflow system.</p>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- ================= TECHNOLOGY ================= -->
-  <section class="case-section reveal">
-
-    <h2>Technology Stack</h2>
-
-    <div class="tech-stack">
-      <span>HTML5</span>
-      <span>CSS3</span>
-      <span>JavaScript</span>
-      <span>Supabase</span>
-    </div>
-
-  </section>
-
-  <!-- ================= GALLERY ================= -->
-  <section class="case-section reveal">
-
-    <h2>Project Gallery</h2>
-
-    <div class="gallery-grid">
-
-      <img src="screenshots/albayan.jpg" alt="Dashboard">
-      <img src="screenshots/albayan-exam.png" alt="CBT System">
-      <img src="screenshots/albayan-admin.png" alt="Admin Panel">
-
-    </div>
-
-  </section>
-
-  <!-- ================= RESULTS ================= -->
-  <section class="case-section reveal">
-
-    <h2>Results & Impact</h2>
-
-    <p>
-      The system successfully digitized the institute’s academic workflow,
-      reducing manual work and improving student performance tracking.
-    </p>
-
-    <p>
-      It also established a scalable foundation for future LMS expansion.
-    </p>
-
-  </section>
-
-  <!-- ================= CTA ================= -->
-  <section class="case-cta reveal">
-
-    <h2>Need an LMS Like This?</h2>
-
-    <p>
-      I build full educational systems, dashboards, and academic platforms tailored to institutions.
-    </p>
-
-    <a href="index.html#contact" class="primary-btn">Contact Me</a>
-
-  </section>
-
-  <!-- ================= NAVIGATION ================= -->
-  <section class="project-navigation reveal">
-
-  <a href="muaz-web-studio-case-study.html"
-     class="prev-project">
-     ← Previous Project
-  </a>
-
-  <a href="darululum-landing-case-study.html"
-     class="next-project">
-     Next Project →
-  </a>
-
+<body class="case-study-premium">
+<div id="progress-bar"></div>
+<header><nav class="navbar">
+<a href="index.html" class="logo"><img src="images/logo.png" alt="Muaz Web Studio Logo"><span><b class="brand-name">Muaz</b> Web Studio</span></a>
+<ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="case-studies.html" class="active">Case Studies</a></li><li><a href="index.html#graphic-design">Graphic Design</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+<div class="nav-actions"><div class="theme-toggle" id="themeToggle"><i class="fa-solid fa-moon"></i></div><div class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></div></div>
+</nav></header>
+<main>
+<section class="case-hero case-hero-premium reveal">
+<div class="case-hero-copy"><p class="section-tag">Flagship Case Study / Education</p><h1>Al-Bayan Institute Website</h1>
+<p class="case-hero-lead">A connected public website and student learning platform designed and developed for an online Arabic and Islamic studies institute, bringing programme discovery, student access, assessments, and academic workflows into one digital experience.</p>
+<div class="case-tags"><span>Website Design</span><span>Education Platform</span><span>Student Portal</span><span>CBT</span><span>Supabase</span></div>
+<div class="case-hero-actions"><a href="https://albayaninstitute.netlify.app/" target="_blank" rel="noopener" class="primary-btn">Visit Live Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="case-studies.html" class="secondary-btn">All Case Studies</a></div>
+</div>
+<div class="case-hero-visual"><img src="screenshots/albayan.jpg" alt="Al-Bayan Institute Website preview"><div class="case-hero-visual-caption"><span>01 / EDUCATION</span><strong>Public website meets student platform</strong></div></div>
 </section>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="footer">
-    <div class="footer-main">
-      <div class="footer-brand">
-        <a href="index.html" class="logo">
-          <img src="images/logo.png" alt="Muaz Web Studio Logo">
-          <span><b class="brand-name">Muaz</b> Web Studio</span>
-        </a>
-        <p>Building clean, modern websites and digital solutions for businesses, schools, and personal brands.</p>
-      </div>
-
-      <div class="footer-links">
-        <h4>Quick Links</h4>
-        <a href="index.html">Home</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#services">Services</a>
-        <a href="case-studies.html">Case Studies</a>
-        <a href="index.html#contact">Contact</a>
-      </div>
-
-      <div class="footer-contact">
-        <h4>Get In Touch</h4>
-        <a href="tel:+2347059728014"><i class="fa-solid fa-phone"></i> +234 705 972 8014</a>
-        <a href="https://wa.me/2347059728014" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-        <a href="mailto:muazsidiq7@gmail.com"><i class="fa-solid fa-envelope"></i> muazsidiq7@gmail.com</a>
-      </div>
-    </div>
-
-    <div class="footer-stack">
-      <span>Built with</span>
-      <span class="stack-tag">HTML</span>
-      <span class="stack-tag">CSS</span>
-      <span class="stack-tag">JavaScript</span>
-      <span class="stack-tag">Supabase</span>
-      <span class="stack-tag">Netlify</span>
-    </div>
-
-    <div class="footer-bottom">
-      <p>© 2026 – <span id="year"></span> Muaz Web Studio. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <script src="script.js?v=6"></script>
-
+<section class="case-stats case-stats-premium reveal"><div class="stat-box"><h3>Public Website</h3><p>Programme and institute information</p></div><div class="stat-box"><h3>Student Access</h3><p>Registration and learning workflows</p></div><div class="stat-box"><h3>CBT</h3><p>Online assessment experience</p></div><div class="stat-box"><h3>Admin Tools</h3><p>Academic management workflows</p></div></section>
+<section class="case-section case-section-premium reveal"><p class="section-tag">01 / Project Context</p><h2>One connected experience for the institute</h2>
+<p>Al-Bayan Arabic Institute needed more than a simple informational website. Its online programmes required a clear public-facing home for course information and enquiries, alongside digital workflows that support student registration, learning access, assessments, and administrative tasks.</p>
+<p>The project brings these needs together: the public website explains the institute and its programmes, while the connected student and administration areas support the work that happens after a learner decides to enrol.</p>
+<div class="case-callout"><strong>Project role</strong><span>Website design and development, interface implementation, connected application workflows, and technical SEO foundations.</span></div>
+</section>
+<section class="case-section case-section-premium reveal"><p class="section-tag">02 / The Challenge</p><h2>Making a structured learning journey easier to navigate</h2>
+<div class="case-grid"><article class="case-card"><i class="fa-solid fa-book-open"></i><h3>Explain the programmes</h3><p>Present learning levels, specialist courses, teaching arrangements, and course expectations in a way prospective students can understand.</p></article><article class="case-card"><i class="fa-solid fa-user-plus"></i><h3>Support enrolment</h3><p>Provide a clear route from discovering a programme to submitting registration details and accessing the student environment.</p></article><article class="case-card"><i class="fa-solid fa-clipboard-check"></i><h3>Digitise assessments</h3><p>Support online computer-based tests and make assessment workflows part of the wider learning platform.</p></article><article class="case-card"><i class="fa-solid fa-sitemap"></i><h3>Connect academic workflows</h3><p>Bring student-facing learning tasks and administrative processes into a more organised digital environment.</p></article></div>
+</section>
+<section class="case-section case-section-premium reveal"><p class="section-tag">03 / The Solution</p><h2>A public website connected to practical learning tools</h2>
+<div class="case-feature-list"><article><span>01</span><div><h3>Institute and programme discovery</h3><p>Public pages explain the institute, learning pathways, course options, teaching arrangements, admissions information, and ways to make contact.</p></div></article><article><span>02</span><div><h3>Student registration and access</h3><p>Registration and account workflows connect learners to their student environment and relevant programme information.</p></div></article><article><span>03</span><div><h3>Learning and assessment</h3><p>The student environment supports access to prepared learning materials and class recordings, alongside online CBT assessment workflows.</p></div></article><article><span>04</span><div><h3>Academic administration</h3><p>Administrative tools support student and course-related records and the operational workflows required to manage the learning platform.</p></div></article><article><span>05</span><div><h3>Search-friendly foundations</h3><p>Technical SEO work includes structured page metadata, canonical URLs, sitemap and robots configuration, course-focused internal links, FAQs, breadcrumbs, and relevant structured data.</p></div></article></div>
+</section>
+<section class="case-section case-section-premium reveal"><p class="section-tag">04 / Interface Gallery</p><h2>Different views for different parts of the journey</h2><p>The screenshots show selected parts of the connected experience, from the public-facing website to student assessment and administration.</p>
+<div class="gallery-grid"><figure><img src="screenshots/albayan.jpg" alt="Al-Bayan Institute Website public and student platform view" loading="lazy"><figcaption>Institute website and student experience</figcaption></figure><figure><img src="screenshots/albayan-exam.png" alt="Al-Bayan Institute online CBT assessment screen" loading="lazy"><figcaption>Computer-based assessment</figcaption></figure><figure><img src="screenshots/albayan-admin.png" alt="Al-Bayan Institute administrative dashboard" loading="lazy"><figcaption>Administrative dashboard</figcaption></figure></div>
+</section>
+<section class="case-section case-section-premium reveal"><p class="section-tag">05 / Technology</p><h2>The foundations behind the experience</h2><p>The platform uses a lightweight web frontend with a connected backend service for data and application workflows. The implementation is designed to keep the public website accessible while supporting authenticated student and administrative experiences.</p><div class="tech-stack"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Supabase</span><span>Netlify</span><span>Technical SEO</span></div></section>
+<section class="case-section case-section-premium reveal"><p class="section-tag">06 / Project Outcome</p><h2>A more complete digital home for online learning</h2><p>The delivered platform combines public programme information with student-facing and administrative tools. It gives prospective learners a clearer route to understand the institute and gives enrolled students and staff a connected digital environment for key academic activities.</p><p>This case study describes the implemented platform and its supporting workflows. It does not assign unverified enrolment growth, performance improvements, or learning outcomes to the website.</p></section>
+<section class="case-cta reveal"><h2>Need a website and learning platform for your institution?</h2><p>I design and develop educational websites and connected systems around real academic workflows.</p><a href="index.html#contact" class="primary-btn">Discuss Your Project</a></section>
+<section class="project-navigation reveal"><a href="case-studies.html" class="prev-project">← All Case Studies</a><a href="hafhass-case-study.html" class="next-project">Next Project: HAFHASS →</a></section>
+</main>
+<footer class="footer"><div class="footer-main"><div class="footer-brand"><a href="index.html" class="logo"><img src="images/logo.png" alt="Muaz Web Studio Logo"><span><b class="brand-name">Muaz</b> Web Studio</span></a><p>Building clean, modern websites and digital solutions for businesses, schools, and personal brands.</p></div><div class="footer-links"><h4>Quick Links</h4><a href="index.html">Home</a><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="case-studies.html">Case Studies</a><a href="index.html#contact">Contact</a></div><div class="footer-contact"><h4>Get In Touch</h4><a href="tel:+2347059728014"><i class="fa-solid fa-phone"></i> +234 705 972 8014</a><a href="https://wa.me/2347059728014" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a href="mailto:muazsidiq7@gmail.com"><i class="fa-solid fa-envelope"></i> muazsidiq7@gmail.com</a></div></div><div class="footer-stack"><span>Built with</span><span class="stack-tag">HTML</span><span class="stack-tag">CSS</span><span class="stack-tag">JavaScript</span><span class="stack-tag">Supabase</span><span class="stack-tag">Netlify</span></div><div class="footer-bottom"><p>© 2026 – <span id="year"></span> Muaz Web Studio. All rights reserved.</p></div></footer>
+<script src="script.js?v=6"></script>
 </body>
 </html>
