@@ -1311,7 +1311,7 @@ header{
   animation: fadeUp 1s ease;
 }
 
-.splash-content h1{
+.splash-content .splash-title{
   font-size: 1.8rem;
   color: var(--dark-color);
   margin-bottom: 8px;
@@ -3074,7 +3074,7 @@ section,
   background: #0a0a0f;
 }
 
-.splash-content h1 {
+.splash-content .splash-title {
   color: #fff;
   font-family: 'Orbitron', sans-serif;
   letter-spacing: 3px;
@@ -3215,7 +3215,7 @@ section,
     padding: 16px;
   }
 
-  .splash-content h1 {
+  .splash-content .splash-title {
     font-size: 1.3rem !important;
   }
 
@@ -4020,4 +4020,29 @@ body.dark .service-premium-card{background:rgba(15,23,42,.58);border-color:rgba(
 @media(max-width:768px){
   .contact-premium .contact-box{grid-template-columns:1fr;gap:32px}
   .contact-form{padding:clamp(20px,5vw,30px)}
+}
+
+
+/* Pricing page H1: keep the established section-heading treatment. */
+.pricing-hero .section-header h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.pricing-hero .section-header h1::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+  margin: 15px auto 0;
+  border-radius: 3px;
+}
+
+@media (max-width: 768px) {
+  .pricing-hero .section-header h1 {
+    font-size: 1.9rem;
+  }
 }
