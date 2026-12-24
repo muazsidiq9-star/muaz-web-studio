@@ -287,7 +287,7 @@ if (lightbox && (designCards.length || aboutPhotoFrame)) {
 
   let currentIndex = 0;
 
-  // Shared renderer — used by both the design gallery (with prev/next)
+  // Shared renderer, used by both the design gallery (with prev/next)
   // and single standalone images like the profile photo (no prev/next)
   function renderLightbox(src, alt, title, tag, showNav) {
     lightboxImage.src = src;
