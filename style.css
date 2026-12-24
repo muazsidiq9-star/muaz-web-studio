@@ -3721,7 +3721,7 @@ body:not(.dark) .scanlines {
   font-size:.78rem;
 }
 .about-visual-note{
-  position:absolute;right:-28px;bottom:125px;
+  position:absolute;right:-28px;bottom:70px;
   z-index:3;
   display:flex;align-items:center;gap:12px;
   max-width:250px;padding:16px 18px;
@@ -3784,7 +3784,7 @@ body.dark .service-premium-card{background:rgba(15,23,42,.58);border-color:rgba(
   .about-premium{gap:48px;padding-top:76px;padding-bottom:70px}
   .about-premium-inner{grid-template-columns:1fr;gap:42px}
   .about-visual{max-width:390px}
-  .about-visual-note{right:-5px;bottom:112px;max-width:220px;padding:12px}
+  .about-visual-note{right:-5px;bottom:45px;max-width:220px;padding:12px}
   .expertise-panel{padding:22px 18px}
   .expertise-heading{display:block}
   .expertise-heading h3{margin-top:8px}
